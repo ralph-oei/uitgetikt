@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uitgetikt — je facturen, uitgelezen zonder overtikken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+
+:root,[data-theme="light"]{
+  --bg:#EFE7D9; --surface:#FBF6EC; --surface-2:#F3ECDD; --surface-3:#EAE0CD;
+  --border:rgba(80,55,25,.14); --border-strong:rgba(80,55,25,.24);
+  --ink-1:#231A0E; --ink-2:#6B5A42; --ink-3:#9C8A6E;
+  --accent:#C2410C; --accent-soft:rgba(194,65,12,.10); --accent-ink:#FBF6EC;
+  --amber:#B87220; --amber-soft:rgba(184,114,32,.12);
+  --save:#2F7A46; --save-soft:rgba(47,122,70,.13);
+  --check:#8A5A00; --check-soft:rgba(138,90,0,.13);
+  --warn:#B23A2E; --warn-soft:rgba(178,58,46,.12);
+  --track:#E0D4BE; --grain:.04;
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#100C07; --surface:#191309; --surface-2:#21190D; --surface-3:#2B2110;
+  --border:rgba(255,244,222,.09); --border-strong:rgba(255,244,222,.16);
+  --ink-1:#F2E7CF; --ink-2:#B7A585; --ink-3:#726246;
+  --accent:#F2803E; --accent-soft:rgba(242,128,62,.14); --accent-ink:#160E05;
+  --amber:#E8A845; --amber-soft:rgba(232,168,69,.14);
+  --save:#63C081; --save-soft:rgba(99,192,129,.15);
+  --check:#E0A93B; --check-soft:rgba(224,169,59,.14);
+  --warn:#E07A6E; --warn-soft:rgba(224,122,110,.15);
+  --track:#2E2413; --grain:.05;
+}
+
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--ink-1);
+  min-height:100vh; -webkit-font-smoothing:antialiased; line-height:1.5;
+  transition:background-color .3s ease,color .3s ease;
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+[hidden]{display:none!important}
+
+main{max-width:920px;margin:0 auto;padding:54px 24px 90px}
+
+header{animation:fadeUp .5s ease both;margin-bottom:38px}
+header h1{
+  font-family:var(--serif);font-weight:900;font-size:44px;letter-spacing:-.02em;color:var(--ink-1);
+}
+header .claim{font-size:16px;color:var(--ink-2);margin-top:10px;max-width:52ch}
+header .privacy{
+  font-size:13px;color:var(--ink-3);margin-top:14px;padding:8px 0 0;border-top:1px dashed var(--border-strong);
+  display:inline-flex;align-items:center;gap:7px;max-width:52ch;
+}
+header .privacy::before{content:'●';color:var(--save);font-size:9px}
+
+#dropzone{
+  border:2px dashed var(--border-strong);border-radius:20px;background:var(--surface);
+  padding:70px 24px;text-align:center;font-family:var(--serif);font-size:20px;color:var(--ink-2);
+  transition:all .18s ease;cursor:default;animation:fadeUp .55s .05s ease both;
+}
+#dropzone .hint{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-3);margin-top:8px;font-weight:500}
+#dropzone.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:scale(1.005)}
+
+#voorbereiden{
+  margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;animation:fadeUp .3s ease both;
+}
+#voorbereiden progress{
+  -webkit-appearance:none;appearance:none;width:100%;height:10px;border:none;border-radius:20px;overflow:hidden;
+}
+#voorbereiden progress::-webkit-progress-bar{background:var(--track);border-radius:20px}
+#voorbereiden progress::-webkit-progress-value{background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:20px;transition:width .3s ease}
+#voorbereiden progress::-moz-progress-bar{background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:20px}
+#pct-tekst{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
+
+#resultaat{
+  width:100%;border-collapse:collapse;margin-top:28px;background:var(--surface);border-radius:16px;
+  overflow:hidden;box-shadow:0 1px 0 var(--border);animation:fadeUp .35s ease both;
+}
+#resultaat thead th{
+  font-family:var(--sans);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);
+  text-align:left;font-weight:600;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);
+}
+#resultaat tbody td{
+  padding:13px 16px;font-size:14px;color:var(--ink-1);border-bottom:1px solid var(--border);vertical-align:top;
+}
+#resultaat tbody tr:last-child td{border-bottom:none}
+#resultaat tbody tr.rij-ok td:first-child{border-left:3px solid var(--save)}
+#resultaat tbody tr.rij-vlag td:first-child{border-left:3px solid var(--check);background:var(--check-soft)}
+#resultaat tbody tr.rij-fout td:first-child{border-left:3px solid var(--warn);background:var(--warn-soft)}
+#resultaat td.status{text-align:center;font-size:15px}
+
+#teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
+
+#kopieer{
+  margin-top:16px;font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;
+  border:1px solid var(--border-strong);background:var(--surface-2);color:var(--ink-1);
+  padding:10px 16px;border-radius:10px;transition:all .16s ease;
+}
+#kopieer:hover{border-color:var(--accent);color:var(--accent)}
+
+#faq{margin-top:60px}
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <h1>Uitgetikt</h1>
+    <p class="claim">Sleep je facturen erin. Je krijgt de regels. Je tikt niks over.</p>
+    <p class="privacy">Het model komt naar jou toe. Jouw factuur gaat nergens heen.</p>
+  </header>
+
+  <section id="dropzone">
+    Sleep je facturen hierheen (PDF)
+    <span class="hint">Meerdere tegelijk mag — elke factuur wordt los verwerkt.</span>
+  </section>
+
+  <div id="voorbereiden" hidden>
+    <progress id="pct" max="100" value="0"></progress>
+    <span id="pct-tekst"></span>
+  </div>
+
+  <table id="resultaat" hidden>
+    <thead>
+      <tr>
+        <th>Factuur</th><th>Nummer</th><th>Datum</th><th>Excl. btw</th><th>Btw</th><th>Totaal</th><th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="teller" hidden></div>
+  <button id="kopieer" hidden>Kopieer alles</button>
+
+  <section id="faq"><!-- Task 10 --></section>
+</main>
+
+<script type="module">
+import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/+esm';
+import { laadModel, leesFactuur, modelStatus } from './lib/model.js';
+import { verifieer } from './lib/verify.js';
+import { formatBedrag } from './lib/amounts.js';
+
+pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/build/pdf.worker.min.mjs';
+
+/** Tekstlaag uit een PDF. Gooit een leesbare fout als 't een scan is. */
+async function pdfNaarTekst(file) {
+  const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  let tekst = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const content = await (await pdf.getPage(i)).getTextContent();
+    // regels reconstrueren op y-positie, anders verdwijnt de kolomstructuur die CBEI nodig heeft
+    const regels = new Map();
+    for (const item of content.items) {
+      const y = Math.round(item.transform[5]);
+      if (!regels.has(y)) regels.set(y, []);
+      regels.get(y).push(item);
+    }
+    for (const y of [...regels.keys()].sort((a, b) => b - a)) {
+      tekst += regels.get(y).sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' ') + '\n';
+    }
+    tekst += '\n';
+  }
+  if (tekst.replace(/\s/g, '').length < 200) {
+    throw new Error('Dit lijkt een scan of foto. Daar kan ik nog niet bij — hij heeft geen tekst in zich.');
+  }
+  return tekst;
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+// Minimale weergave — de vlag-UI (reden/kandidaten tonen, uitklappen), teller-telling
+// en kopieerknop-gedrag horen bij Task 9. Dit stubt alleen genoeg om de tabel te vullen
+// zodat de pijplijn nu al end-to-end te testen is.
+function toonRegel(naam, r) {
+  const tr = document.createElement('tr');
+  tr.className = r.status === 'bevestigd' ? 'rij-ok' : 'rij-vlag';
+  const veld = (v) => v == null ? '—' : escapeHtml(v);
+  const bedrag = (v) => v == null ? '—' : formatBedrag(v);
+  tr.innerHTML = `
+    <td>${escapeHtml(naam)}</td>
+    <td>${veld(r.velden.factuurnummer)}</td>
+    <td>${veld(r.velden.factuurdatum)}</td>
+    <td>${bedrag(r.velden.excl)}</td>
+    <td>${bedrag(r.velden.btw)}</td>
+    <td>${bedrag(r.velden.totaal)}</td>
+    <td class="status" title="${escapeHtml(r.reden || '')}">${r.status === 'bevestigd' ? '✓' : '⚠'}</td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function toonFout(naam, bericht) {
+  const tr = document.createElement('tr');
+  tr.className = 'rij-fout';
+  tr.innerHTML = `
+    <td>${escapeHtml(naam)}</td>
+    <td colspan="5">${escapeHtml(bericht)}</td>
+    <td class="status">✗</td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function updateTeller() {
+  const teller = document.getElementById('teller');
+  teller.hidden = resultaten.length === 0;
+  if (!resultaten.length) return;
+  const bevestigd = resultaten.filter(r => r.status === 'bevestigd').length;
+  const gevlagd = resultaten.filter(r => r.status === 'gevlagd').length;
+  teller.textContent = `${resultaten.length} verwerkt — ${bevestigd} bevestigd, ${gevlagd} gevlagd`;
+}
+
+const zone = document.getElementById('dropzone');
+const tbody = document.querySelector('#resultaat tbody');
+const resultaten = [];
+
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+zone.addEventListener('drop', async e => {
+  e.preventDefault();
+  zone.classList.remove('over');
+  const files = [...e.dataTransfer.files].filter(f => f.type === 'application/pdf');
+  if (!files.length) return;
+
+  if (modelStatus() !== 'klaar') {
+    const box = document.getElementById('voorbereiden');
+    box.hidden = false;
+    document.getElementById('pct-tekst').textContent = 'Eenmalig voorbereiden — 1,7 GB, een paar minuten. Daarna werkt \'t offline.';
+    await laadModel((pct, status) => {
+      document.getElementById('pct').value = pct;
+      document.getElementById('pct-tekst').textContent = status;
+    });
+    box.hidden = true;
+  }
+
+  document.getElementById('resultaat').hidden = false;
+  for (const file of files) {
+    try {
+      const tekst = await pdfNaarTekst(file);
+      const r = verifieer(await leesFactuur(tekst), tekst);
+      resultaten.push({ file: file.name, ...r });
+      toonRegel(file.name, r);
+    } catch (err) {
+      toonFout(file.name, err.message);
+    }
+    updateTeller();
+  }
+});
+</script>
+</body>
+</html>
