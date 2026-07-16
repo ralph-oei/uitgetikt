@@ -11,7 +11,7 @@
 
 
 
-            Lid-/Relatienummer                     243498098
+            Lid-/Relatienummer                     100000002
             Factuurnummer                          2001646248
             Factuurdatum                           17 juni 2026
 
@@ -21,7 +21,7 @@
             Producten & diensten                                    Periode                     Bedrag (EUR)   Totaal (EUR)
 
             Wegenwacht Europa Standaard                             19-07-26 t/m 18-07-27                            184,75
-            S.J. Bakker 243498098
+            S.J. Bakker 100000002
 
 
 
@@ -47,7 +47,7 @@
              Bedrag te voldoen:                                 EUR 184,75
              Op rekeningnummer:                                 NL00 BANK 0123 4567 89
              Ten name van:                                      ANWB
-             Betalingskenmerk:                                  9520 0164 6248 8098
+             Betalingskenmerk:                                  0000 0000 0000 0000
 
 
 

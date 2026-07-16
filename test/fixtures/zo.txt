@@ -10,7 +10,7 @@ Voorbeeldstraat 1
 
 
 Factuur
-Nummer:                 ZO2026-022429    Klantnummer:              199039068
+Nummer:                 ZO2026-022429    Klantnummer:              100000001
 Factuurdatum:           01-07-2026       Betalingsconditie:        Afschrijving van uw AOV inleg.
 Vervaldatum:            01-07-2026
 

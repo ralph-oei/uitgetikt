@@ -16,7 +16,7 @@ Voorbeeldstraat 1
 
 
 Factuurnummer : 2026.79647                Factuurdatum : 02-07-2026               Incassant-ID : NL00ZZZ000000000
-                                          Vervaldatum : 09-07-2026                Administratie : 94392
+                                          Vervaldatum : 09-07-2026                Administratie : 10000
 
 
 
