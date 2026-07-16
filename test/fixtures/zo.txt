@@ -21,7 +21,7 @@ Uw                                                                              
                Omschrijving                                     Van       T/m       BTW
 abonnement                                                                                         BTW)
                Administratiekosten - Vangnet Crowdsurance 2 jaar 01-07-   01-08-
-37970                                                                              21%           € 15,00
+10000                                                                              21%           € 15,00
                3.000                                             2026     2026
                                                                              Totaal (ex. BTW): € 15,00
                                                                                       BTW 21%: € 3,15
