@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
-import { parseBedrag, isCheck, formatBedrag } from '../lib/amounts.js';
+import { readFileSync } from 'node:fs';
+import { parseBedrag, isCheck, formatBedrag, vindKandidaten } from '../lib/amounts.js';
 
 test('parseBedrag: Nederlands formaat', () => {
   assert.equal(parseBedrag('18,15'), 18.15);
@@ -43,4 +44,40 @@ test('formatBedrag: float naar NL', () => {
   assert.equal(formatBedrag(18.15), '18,15');
   assert.equal(formatBedrag(1234.56), '1.234,56');
   assert.equal(formatBedrag(17.5), '17,50');
+});
+
+test('vindKandidaten: vindt € en EUR', () => {
+  const tekst = `Totaal excl. btw    € 116,75
+21% btw over € 116,75    € 24,52
+Te betalen               € 141,27`;
+  const k = vindKandidaten(tekst).map(x => x.bedrag);
+  assert.deepEqual(k, [141.27, 116.75, 24.52]);
+});
+
+test('vindKandidaten: EUR-notatie (ANWB)', () => {
+  const tekst = `BTW NL 9% over 7,72     EUR    0,69
+ Bedrag te voldoen:      EUR 184,75`;
+  const k = vindKandidaten(tekst).map(x => x.bedrag);
+  assert.ok(k.includes(184.75));
+  assert.ok(k.includes(0.69));
+});
+
+test('vindKandidaten: geeft de regel mee zodat de gebruiker context ziet', () => {
+  const tekst = `Te betalen               € 141,27`;
+  assert.match(vindKandidaten(tekst)[0].regel, /Te betalen/);
+});
+
+test('vindKandidaten: ontdubbelt op bedrag', () => {
+  const tekst = `Totaal van de factuur   € 141,27
+Te betalen              € 141,27`;
+  assert.equal(vindKandidaten(tekst).filter(x => x.bedrag === 141.27).length, 1);
+});
+
+test('vindKandidaten: echte CBEI-fixture bevat de afleiders én het juiste totaal', () => {
+  const tekst = readFileSync(new URL('./fixtures/cbei.txt', import.meta.url), 'utf8');
+  const bedragen = vindKandidaten(tekst).map(x => x.bedrag);
+  assert.ok(bedragen.includes(141.27), 'het echte totaal');
+  assert.ok(bedragen.includes(116.75), 'excl btw');
+  assert.ok(bedragen.includes(24.52), 'btw');
+  assert.ok(bedragen.includes(146.35), 'de afleider van pagina 2 hoort er ook in te zitten');
 });
