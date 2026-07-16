@@ -1,0 +1,33 @@
+                                                                                                 Sam Bakker
+                                                                                                Voorbeeld BV
+                                                                                     Voorbeeldstraat 1
+                                                                                          1234AB Testdorp
+
+
+FACTUURDATUM               11-7-2026                                                             Factuur
+FACTUURNUMMER              KNA2026130075
+                                                             Het totaalbedrag van deze factuur wordt automatisch
+PERIODE                    11-7-2026
+                                                                    geïncasseerd van rekening eindigend op 0000
+
+                           10-8-2026
+
+
+Omschrijving                                                        Bedrag inclusief assurantiebelasting
+KNAAVB006169: Bedrijfsaansprakelijkheidsverzekering                                                     € 9,08
+
+KNA-BAVL000443: Beroepsaansprakelijkheidsverzekering                                                   € 48,58
+
+KNARB000740: Rechtsbijstandsverzekering                                                               € 38,41
+
+
+Totaal                                                                                                € 96,07
+
+Waarvan assurantiebelasting                                                                           € 16,68
+
+
+
+
+Alicia Insurance B.V.              www.alicia.insure     KvK 12345678
+Van Vollenhovenstraat 36           hello@alicia.insure   AFM 12046794
+3016BJ Rotterdam                   085 000 4100          Kifid 300.017507

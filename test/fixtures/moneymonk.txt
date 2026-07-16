@@ -1,0 +1,42 @@
+                                                          Vestigingsadres                         Bezoekadres
+                                                          Catharijnesingel 33                     Catharijnesingel 33
+                                                          3511 GC Utrecht, NL                     3511GC Utrecht, NL
+
+
+                                                                                                  K.v.K. 12345678
+                                                                                                  B.T.W. NL000000000B01
+
+
+
+Voorbeeld BV
+Voorbeeldstraat 1
+1234AB Testdorp
+
+
+
+
+Factuurnummer : 2026.79647                Factuurdatum : 02-07-2026               Incassant-ID : NL00ZZZ000000000
+                                          Vervaldatum : 09-07-2026                Administratie : 94392
+
+
+
+
+Factuur
+Omschrijving                                                      Aantal      Bedrag ex BTW        BTW             Totaal
+
+MoneyMonk Growth 03-06-2026 t/m 02-07-2026                              1               € 17,50     21%           € 17,50
+
+                                                                              Totaal exclusief BTW:               € 17,50
+
+                                                                              BTW (21%):                            € 3,68
+
+                                                                              Totaal:                             € 21,18
+
+
+
+
+Let op: automatische incasso, betaal deze factuur niet zelf
+Deze factuur dient als prenotificatie (vooraankondiging) van de incasso. Het factuurbedrag van € 21,18 zal binnen
+enkele werkdagen automatisch van NL00BANK0123456789 t.n.v. Voorbeeld BV worden geincasseerd.
+
+Op al onze diensten en/of leveringen zijn van toepassing onze Algemene Voorwaarden.

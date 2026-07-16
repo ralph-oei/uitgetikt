@@ -1,0 +1,71 @@
+FACTUUR.
+Dat betaal ik zelf wel.
+Nina Bosch
+Voorbeeldstraat 1
+1234AB Testdorp                                                                                                     www.coolblue.nl/energie
+
+Factuurnummer           Factuurdatum        Vervaldatum             Debiteurnummer
+CBEI02109984-4          10-07-2026          03-08-2026              00000001
+
+
+       Leveradres: Voorbeeldstraat 1 , 1234AB TESTDORP                                 Overeenkomst: 00858866
+
+
+Omschrijving                                                                                                  Btw              Prijs incl. btw
+   Stroom
+Maandafrekening dynamische elektriciteit 01-06-2026 tot 01-07-2026                                            21%                    € 141,27
+Totaal van de factuur                                                                                                                € 141,27
+
+                                                                                      Totaal excl. btw                               € 116,75
+                                                                                      21% btw over € 116,75                           € 24,52
+                                                                                      Te betalen                                 € 141,27
+                                                                                       Door afronding kunnen er minimale verschillen ontstaan
+
+   Het totaalbedrag van deze factuur zal worden geïncasseerd vanaf het bij ons bekende rekeningnummer **************0000
+
+
+
+
+                   www.coolblue.nl/energie                   klantenservice@coolblue-energie.nl                        Coolblue Energie
+
+                   KVK 12345678                              Contact: 088 888 04 03                                    St. Jacobsstraat 135
+                   BTW NL000000000B01                                                                                  3511 BP, Utrecht
+                   IBAN NL00BANK0123456789                   Coolblue Energie valt onder toezicht van
+                                                             de Autoriteit Consument en Markt                                     Pagina 1/2
+   Specificatie maandafrekening
+
+Omschrijving                                                              Verbruik          Prijs per eenheid (incl. btw)        bedrag (incl. btw)
+   Dynamische leveringskosten elektriciteit - 01-06-2026 tot 01-07-2026
+   Stroomverbruik                                                      542.30 kWh                               € 0,159022                    € 86,24
+   Energiebelasting                                                    542.30 kWh                               € 0,110848                    € 60,11
+
+Dynamische leveringskosten elektriciteit totaal                                                                  € 0,26987                   € 146,35
+
+Omschrijving                                                    Verbruik                 Prijs per eenheid (incl. btw)           bedrag (incl. btw)
+   Vaste kosten elektriciteit - 01-06-2026 tot 01-07-2026
+   Netbeheerkosten                                           30.00 dagen                                    € 1,306195                        € 39,19
+   Vermindering energiebelasting                             30.00 dagen                                   € -1,723173                       € -51,69
+
+   Vaste kosten elektriciteit - 01-06-2026 tot 22-06-2026
+   Vaste leveringskosten                                    0.70 maanden                                        € 7,381                         € 5,17
+
+   Vaste kosten elektriciteit - 22-06-2026 tot 01-07-2026
+   Vaste leveringskosten                                    0.30 maanden                                       € 7,4899                         € 2,25
+
+Vaste kosten elektriciteit totaal                                                                                                               € -5,08
+
+
+     Gemiddeld uurtarief
+ Bij dynamische stroom toont de factuur altijd je persoonlijke gewogen gemiddelde uurtarief in de desbetreffende maand inclusief de inkoopvergoeding
+ (€0,02 per kWh incl. btw). De inkoopvergoeding staat in je contract. Ga naar je MijnCoolblue-account (via de Coolblue-app of Coolblue-website) voor
+ meer informatie.
+
+
+
+
+                  www.coolblue.nl/energie                    klantenservice@coolblue-energie.nl                              Coolblue Energie
+
+                  KVK 12345678                               Contact: 088 888 04 03                                          St. Jacobsstraat 135
+                  BTW NL000000000B01                                                                                         3511 BP, Utrecht
+                  IBAN NL00BANK0123456789                    Coolblue Energie valt onder toezicht van
+                                                             de Autoriteit Consument en Markt                                             Pagina 2/2

@@ -1,0 +1,32 @@
+                                                               KvK        12345678
+Sam Bakker
+                                                               BTW        NL000000000B01
+Voorbeeldstraat 1
+                                                               IBAN       NL00BANK0123456789
+1234AB Testdorp
+                                                               BIC        BANKNL2A
+
+
+
+
+Factuur
+Nummer:                 ZO2026-022429    Klantnummer:              199039068
+Factuurdatum:           01-07-2026       Betalingsconditie:        Afschrijving van uw AOV inleg.
+Vervaldatum:            01-07-2026
+
+
+Factuur voor abonnementskosten
+
+Uw                                                                                            Totaal (ex.
+               Omschrijving                                     Van       T/m       BTW
+abonnement                                                                                         BTW)
+               Administratiekosten - Vangnet Crowdsurance 2 jaar 01-07-   01-08-
+37970                                                                              21%           € 15,00
+               3.000                                             2026     2026
+                                                                             Totaal (ex. BTW): € 15,00
+                                                                                      BTW 21%: € 3,15
+                                                                                        Totaal: € 18,15
+
+
+
+Deze factuur wordt automatisch betaald vanuit de inleg

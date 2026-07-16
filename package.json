@@ -1,0 +1,14 @@
+{
+  "name": "uitgetikt",
+  "version": "0.1.0",
+  "description": "Lokale factuur-uitlezer. Je factuur verlaat je computer niet.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "test:model": "node --test test/model.test.js"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  }
+}

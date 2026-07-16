@@ -1,0 +1,55 @@
+                                                                                            afzender    ANWB
+                                                                                             afdeling   Leden Service Center
+                                                                                               adres    Wassenaarseweg 220
+                                                                                                        2596 EC Den Haag
+                                                                                            telefoon    088 269 2222
+            Factuur                                                                         internet    anwb.nl
+                                                                                                IBAN    NL00 BANK 0123 4567 89
+                                                                                             BTW nr     NL000000000B01
+            Dhr. S.J. Bakker                                                                   KvK nr    12.345.678
+
+
+
+
+            Lid-/Relatienummer                     243498098
+            Factuurnummer                          2001646248
+            Factuurdatum                           17 juni 2026
+
+
+
+
+            Producten & diensten                                    Periode                     Bedrag (EUR)   Totaal (EUR)
+
+            Wegenwacht Europa Standaard                             19-07-26 t/m 18-07-27                            184,75
+            S.J. Bakker 243498098
+
+
+
+            Te betalen                                                                                               184,75
+
+            BTW NL 9% over 7,72                   EUR    0,69
+            BTW NL 21% over 7,72                  EUR    1,62
+            Assurantiebelasting 21% over 138,03   EUR   28,97
+
+
+            Graag ontvangen wij uw betaling vóór 15-07-2026.
+
+            Een overzicht van uw facturen vindt u op anwb.nl/mijn-anwb. U kunt hier ook met iDEAL betalen.
+            Heeft u nog vragen over uw factuur en de betaling ervan, kijk dan op anwb.nl/factuur voor meer informatie.
+
+            Heeft u inmiddels betaald, dan kunt u deze factuur als niet verzonden beschouwen.
+
+
+
+
+             Graag onderstaande gegevens gebruiken om de factuur aan ons te betalen:
+
+             Bedrag te voldoen:                                 EUR 184,75
+             Op rekeningnummer:                                 NL00 BANK 0123 4567 89
+             Ten name van:                                      ANWB
+             Betalingskenmerk:                                  9520 0164 6248 8098
+
+
+
+
+Mtfac_1.0
