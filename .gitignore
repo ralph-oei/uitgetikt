@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 facturen-echt/
 *.pdf
+
+# gate scratch
+gate-node-result.json
+.superpowers/
