@@ -97,6 +97,18 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #resultaat tbody tr.rij-fout td:first-child{border-left:3px solid var(--warn);background:var(--warn-soft)}
 #resultaat td.status{text-align:center;font-size:15px}
 
+#resultaat tbody tr.uitleg td{
+  background:var(--check-soft);padding:10px 16px 16px;font-size:13px;color:var(--ink-2);
+}
+#resultaat tbody tr.uitleg strong{color:var(--check);font-weight:600}
+#resultaat .kandidaten{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#resultaat .kandidaat{
+  font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;
+  border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-1);
+  padding:4px 10px;border-radius:999px;transition:all .14s ease;
+}
+#resultaat .kandidaat:hover{border-color:var(--accent);color:var(--accent)}
+
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
 
 #kopieer{
@@ -179,44 +191,54 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-// Minimale weergave — de vlag-UI (reden/kandidaten tonen, uitklappen), teller-telling
-// en kopieerknop-gedrag horen bij Task 9. Dit stubt alleen genoeg om de tabel te vullen
-// zodat de pijplijn nu al end-to-end te testen is.
+// Vlag-UI: groene rij (✅) of oranje rij (🚩) met een uitlegregel eronder — reden
+// plus klikbare kandidaat-bedragen, zodat een vlag nooit een dood spoor is.
 function toonRegel(naam, r) {
   const tr = document.createElement('tr');
   tr.className = r.status === 'bevestigd' ? 'rij-ok' : 'rij-vlag';
-  const veld = (v) => v == null ? '—' : escapeHtml(v);
-  const bedrag = (v) => v == null ? '—' : formatBedrag(v);
+  const b = (n) => n === null ? '—' : formatBedrag(n);
   tr.innerHTML = `
     <td>${escapeHtml(naam)}</td>
-    <td>${veld(r.velden.factuurnummer)}</td>
-    <td>${veld(r.velden.factuurdatum)}</td>
-    <td>${bedrag(r.velden.excl)}</td>
-    <td>${bedrag(r.velden.btw)}</td>
-    <td>${bedrag(r.velden.totaal)}</td>
-    <td class="status" title="${escapeHtml(r.reden || '')}">${r.status === 'bevestigd' ? '✓' : '⚠'}</td>
-  `;
+    <td>${r.velden.factuurnummer ? escapeHtml(r.velden.factuurnummer) : '🚩'}</td>
+    <td>${r.velden.factuurdatum ? escapeHtml(r.velden.factuurdatum) : '🚩'}</td>
+    <td>${b(r.velden.excl)}</td>
+    <td>${b(r.velden.btw)}</td>
+    <td>${b(r.velden.totaal)}</td>
+    <td class="status">${r.status === 'bevestigd' ? '✅' : '🚩'}</td>`;
   tbody.appendChild(tr);
+
+  if (r.status === 'gevlagd') {
+    const uitleg = document.createElement('tr');
+    uitleg.className = 'uitleg';
+    uitleg.innerHTML = `<td colspan="7">
+      <strong>Even kijken:</strong> ${escapeHtml(r.reden)}
+      <div class="kandidaten">Bedragen op deze factuur:
+        ${r.kandidaten.slice(0, 8).map(k =>
+          `<button class="kandidaat" data-bedrag="${k.bedrag}" title="${escapeHtml(k.regel)}">${formatBedrag(k.bedrag)}</button>`
+        ).join(' ')}
+      </div></td>`;
+    tbody.appendChild(uitleg);
+  }
 }
 
 function toonFout(naam, bericht) {
   const tr = document.createElement('tr');
   tr.className = 'rij-fout';
-  tr.innerHTML = `
-    <td>${escapeHtml(naam)}</td>
-    <td colspan="5">${escapeHtml(bericht)}</td>
-    <td class="status">✗</td>
-  `;
+  tr.innerHTML = `<td>${escapeHtml(naam)}</td><td colspan="6">${escapeHtml(bericht)}</td>`;
   tbody.appendChild(tr);
 }
 
+const MINUTEN_PER_FACTUUR = 3;  // handmatig overtikken; bron: De 7 Rotklusjes, ~3 uur per week
+
+// De teller — dit is de these die zichzelf aantoont, geen bijzaak.
 function updateTeller() {
-  const teller = document.getElementById('teller');
-  teller.hidden = resultaten.length === 0;
-  if (!resultaten.length) return;
-  const bevestigd = resultaten.filter(r => r.status === 'bevestigd').length;
-  const gevlagd = resultaten.filter(r => r.status === 'gevlagd').length;
-  teller.textContent = `${resultaten.length} verwerkt — ${bevestigd} bevestigd, ${gevlagd} gevlagd`;
+  const n = resultaten.length;
+  const auto = resultaten.filter(r => r.status === 'bevestigd').length;
+  const check = n - auto;
+  const el = document.getElementById('teller');
+  el.hidden = false;
+  el.textContent = `${n} ${n === 1 ? 'factuur' : 'facturen'} · ${auto} automatisch · ${check} gecheckt · ${n * MINUTEN_PER_FACTUUR} minuten bespaard`;
+  document.getElementById('kopieer').hidden = false;
 }
 
 const zone = document.getElementById('dropzone');
@@ -254,6 +276,23 @@ zone.addEventListener('drop', async e => {
     }
     updateTeller();
   }
+});
+
+// Kopieerknop — puntkomma-gescheiden, zoals de rotklus-prompt belooft.
+// Gevlagde velden komen als [check] in de output, niet als geraden getal:
+// wie plakt zonder kijken, ziet [check] in z'n boekhouding staan. Dat is opzet.
+document.getElementById('kopieer').addEventListener('click', async () => {
+  const regels = resultaten.map(r => [
+    r.velden.factuurnummer ?? '[check]',
+    r.velden.factuurdatum ?? '[check]',
+    r.velden.excl === null ? '[check]' : formatBedrag(r.velden.excl),
+    r.velden.btw === null ? '[check]' : formatBedrag(r.velden.btw),
+    r.velden.totaal === null ? '[check]' : formatBedrag(r.velden.totaal),
+  ].join(';'));
+  await navigator.clipboard.writeText(regels.join('\n'));
+  const knop = document.getElementById('kopieer');
+  knop.textContent = 'Gekopieerd';
+  setTimeout(() => { knop.textContent = 'Kopieer alles'; }, 2000);
 });
 </script>
 </body>
