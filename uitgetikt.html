@@ -118,7 +118,20 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 }
 #kopieer:hover{border-color:var(--accent);color:var(--accent)}
 
-#faq{margin-top:60px}
+#faq{margin-top:60px;animation:fadeUp .4s ease both}
+#faq h2{font-family:var(--serif);font-weight:900;font-size:30px;letter-spacing:-.01em;color:var(--ink-1);margin-bottom:22px}
+#faq .vraag{margin-top:26px;padding-top:22px;border-top:1px dashed var(--border)}
+#faq .vraag:first-of-type{margin-top:0;padding-top:0;border-top:none}
+#faq .vraag h3{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--ink-1);margin-bottom:8px}
+#faq .vraag p{font-size:14.5px;line-height:1.65;color:var(--ink-2);margin-top:9px}
+#faq .vraag p:first-of-type{margin-top:0}
+#faq .vraag strong{color:var(--ink-1);font-weight:600}
+#faq .kernvraag{
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);
+  border-radius:16px;padding:28px 30px;box-shadow:0 1px 0 var(--border);
+}
+#faq .kernvraag h3{font-size:23px;color:var(--accent)}
+#faq .cijfers strong{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -152,7 +165,51 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
   <div id="teller" hidden></div>
   <button id="kopieer" hidden>Kopieer alles</button>
 
-  <section id="faq"><!-- Task 10 --></section>
+  <section id="faq">
+    <h2>Veelgestelde vragen</h2>
+
+    <article class="vraag kernvraag">
+      <h3>Waarom niet gewoon alles in ChatGPT gooien?</h3>
+      <p>Dat heb ik geprobeerd. Op deze 5 facturen haalde het model 84%.</p>
+      <p>Klinkt goed, tot je ziet wát er misging: bij mijn verzekeringsfactuur zei 'ie doodleuk "btw: 16,68". Er stáát geen btw op die factuur, dat is assurantiebelasting. Het getal was verzonnen, en het werd met volle overtuiging gepresenteerd.</p>
+      <p><strong>Dat is het probleem met een taalmodel: het kan niet zien dát het ernaast zit.</strong> Het geeft altijd antwoord, en het klinkt altijd even zeker.</p>
+      <p>Dus vraag ik het model niet om het goede antwoord. Ik vraag het om een vóórstel, en dan controleer ik dat met iets dat geen mening heeft: rekenen.</p>
+      <p>Bedrag zonder btw plus btw hoort het totaal te zijn. Klopt dat? Dan is 't goed. Klopt dat niet? Dan zeg ik dat, en kijk jij.</p>
+      <p>Bij die verzekeringsfactuur produceerde het model complete onzin. De rekensom trapte er niet in.</p>
+      <p class="cijfers"><strong>Regels alleen: 40% goed, en het liegt. Model alleen: 84% goed, en het liegt. Samen: nul verkeerde getallen, wat 'ie niet zeker weet, zegt 'ie.</strong></p>
+      <p>Dat is het verschil tussen een demo en gereedschap. Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuiging liegen.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Gaan mijn facturen naar een server?</h3>
+      <p>Nee. Het model komt naar jou toe, jouw factuur gaat nergens heen. Trek na de eerste download je internet eruit en 't werkt gewoon door.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Waarom 1,7 GB downloaden?</h3>
+      <p>Dat is het model zelf. Eenmalig, daarna staat 't op je machine. Zonder die download zou je factuur naar iemands server moeten, en dat is precies wat we niet doen.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Waarom vlagt 'ie soms?</h3>
+      <p>Omdat 'ie het niet zeker weet. Verzekeringsfacturen hebben bijvoorbeeld assurantiebelasting in plaats van btw, dan klopt de som niet en hoort een mens te kijken. Liever een vlag dan een verkeerd getal.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Waarom geen foto's of scans?</h3>
+      <p>Nog niet. De meeste facturen komen als PDF binnen, daar zit de tekst al in. Scans vragen een extra stap, vraag ernaar als je 'm nodig hebt.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Is dit gratis? Wat is de catch?</h3>
+      <p>Gratis, open source, geen account. De code staat op GitHub, kijk zelf wat 'ie doet. En vooral: wat 'ie niet doet.</p>
+    </article>
+
+    <article class="vraag">
+      <h3>Wat als 't fout gaat?</h3>
+      <p>Dan gaat 't zichtbaar fout. Dat is het hele punt.</p>
+    </article>
+  </section>
 </main>
 
 <script type="module">
