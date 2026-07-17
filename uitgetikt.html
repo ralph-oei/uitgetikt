@@ -127,6 +127,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
   background:var(--surface-2);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;
 }
 #resultaat .meta-input[data-veld="factuurnummer"]{width:140px}
+#resultaat .meta-input.leeg{border-color:var(--check);border-style:dashed}
 #resultaat .meta-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
@@ -279,9 +280,10 @@ function toonRegel(idx, naam, r, url) {
   const cel = (veld, n) => r.status === 'gevlagd'
     ? `<input class="bedrag-input" data-veld="${veld}" inputmode="decimal" value="${n === null ? '' : formatBedrag(n)}" aria-label="${veld}">`
     : b(n);
-  const metaCel = (veld, val, placeholder) => r.status === 'gevlagd'
-    ? `<input class="meta-input" data-veld="${veld}" value="${val ? escapeHtml(val) : ''}" placeholder="${placeholder}" aria-label="${veld}">`
-    : (val ? escapeHtml(val) : '🚩');
+  // nummer/datum invulbaar bij een vlag OF als de waarde ontbreekt (ook op een bevestigde rij)
+  const metaCel = (veld, val, placeholder) => (r.status === 'gevlagd' || !val)
+    ? `<input class="meta-input${val ? '' : ' leeg'}" data-veld="${veld}" value="${val ? escapeHtml(val) : ''}" placeholder="${placeholder}" aria-label="${veld}">`
+    : escapeHtml(val);
   const naamCel = url
     ? `<a class="bestand" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="Open de factuur">${escapeHtml(naam)}</a>`
     : escapeHtml(naam);
