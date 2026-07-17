@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { vindBtwTriple, vindGelabeldTriple, vindFactuurnummer, vindFactuurdatum, nummerUitBestandsnaam, extraheer } from '../lib/extract.js';
+import { vindBtwTriple, vindGelabeldTriple, vindFactuurnummer, vindFactuurdatum, normaliseerDatum, nummerUitBestandsnaam, extraheer } from '../lib/extract.js';
 
 const fixture = (naam) => readFileSync(new URL(`./fixtures/${naam}.txt`, import.meta.url), 'utf8');
 const truth = JSON.parse(readFileSync(new URL('./fixtures/truth.json', import.meta.url)));
@@ -76,13 +76,36 @@ test('nummerUitBestandsnaam: letters-en-cijfers, langste wint, datum genegeerd',
   assert.equal(nummerUitBestandsnaam('INL00F00000001_A00000002_06242026.pdf'), 'INL00F00000001');
 });
 
+test('normaliseerDatum: alle formats → DD-MM-JJJJ', () => {
+  assert.equal(normaliseerDatum('04/07/2026'), '04-07-2026');
+  assert.equal(normaliseerDatum('18-09-2024'), '18-09-2024');
+  assert.equal(normaliseerDatum('2026-07-04'), '04-07-2026');   // ISO
+  assert.equal(normaliseerDatum('26-05-26'), '26-05-2026');     // 2-cijfer jaar
+  assert.equal(normaliseerDatum('1 april 2026'), '01-04-2026'); // tekstmaand
+  assert.equal(normaliseerDatum('17 juni 2026'), '17-06-2026');
+  assert.equal(normaliseerDatum('geen datum'), null);
+});
+
+test('vindFactuurdatum: valt terug op de eerste echte datum als er geen label is', () => {
+  assert.equal(vindFactuurdatum('Voorbeeld BV\n18-09-2024\nOmschrijving'), '18-09-2024');
+});
+
+test('vindFactuurdatum: kiest de factuurdatum, niet de vervaldatum', () => {
+  const t = 'Vervaldatum 09-07-2026\nFactuurdatum 02-07-2026';
+  assert.equal(vindFactuurdatum(t), '02-07-2026');
+});
+
+test('vindFactuurdatum: negeert een losse vervaldatum als er geen factuurdatum is', () => {
+  assert.equal(vindFactuurdatum('Vervaldatum: 09-07-2026\nBedrag € 100,00'), null);
+});
+
 test('vindFactuurdatum: kolom-layout pakt de datum, niet het factuurnummer', () => {
   const t = 'Factuurnummer           Factuurdatum        Vervaldatum             Debiteurnummer\nCBEI02109984-4          10-07-2026          03-08-2026              00000001';
   assert.equal(vindFactuurdatum(t), '10-07-2026');
 });
 
 test('vindFactuurdatum: tekstuele maand', () => {
-  assert.equal(vindFactuurdatum('Factuurdatum                           17 juni 2026'), '17 juni 2026');
+  assert.equal(vindFactuurdatum('Factuurdatum                           17 juni 2026'), '17-06-2026');
 });
 
 test('extraheer: bevestigd resultaat heeft geen kandidaten, gevlagd wel', () => {
