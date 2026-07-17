@@ -284,33 +284,6 @@ function toonRegel(idx, naam, r) {
   }
 }
 
-// onthoud het laatst-gefocuste bedrag-veld, zodat een kandidaat-klik weet welk veld te vullen
-let actiefVeld = null;
-tbody.addEventListener('focusin', e => {
-  if (e.target.classList.contains('bedrag-input')) actiefVeld = e.target;
-});
-
-// kandidaat-klik vult het actieve veld (of het eerste lege veld in dezelfde rij)
-tbody.addEventListener('click', e => {
-  const knop = e.target.closest('.kandidaat');
-  if (!knop) return;
-  const idx = knop.closest('tr').dataset.idx;
-  const rij = tbody.querySelector(`tr.rij-vlag[data-idx="${idx}"]`);
-  if (!rij) return;
-  const velden = [...rij.querySelectorAll('.bedrag-input')];
-  let doel = (actiefVeld && actiefVeld.closest('tr') === rij) ? actiefVeld : null;
-  if (!doel) doel = velden.find(v => !v.value.trim()) || velden[0];
-  doel.value = formatBedrag(Number(knop.dataset.bedrag));
-  herbereken(idx);
-  const volgende = velden.find(v => !v.value.trim());
-  if (volgende) { volgende.focus(); actiefVeld = volgende; }
-});
-
-// live her-check bij typen
-tbody.addEventListener('input', e => {
-  if (e.target.classList.contains('bedrag-input')) herbereken(e.target.closest('tr').dataset.idx);
-});
-
 // klopt excl + btw = totaal? Dan lost de vlag op naar groen.
 function herbereken(idx) {
   const rij = tbody.querySelector(`tr.rij-vlag[data-idx="${idx}"]`);
@@ -358,6 +331,33 @@ function updateTeller() {
 const zone = document.getElementById('dropzone');
 const tbody = document.querySelector('#resultaat tbody');
 const resultaten = [];
+
+// onthoud het laatst-gefocuste bedrag-veld, zodat een kandidaat-klik weet welk veld te vullen
+let actiefVeld = null;
+tbody.addEventListener('focusin', e => {
+  if (e.target.classList.contains('bedrag-input')) actiefVeld = e.target;
+});
+
+// kandidaat-klik vult het actieve veld (of het eerste lege veld in dezelfde rij)
+tbody.addEventListener('click', e => {
+  const knop = e.target.closest('.kandidaat');
+  if (!knop) return;
+  const idx = knop.closest('tr').dataset.idx;
+  const rij = tbody.querySelector(`tr.rij-vlag[data-idx="${idx}"]`);
+  if (!rij) return;
+  const velden = [...rij.querySelectorAll('.bedrag-input')];
+  let doel = (actiefVeld && actiefVeld.closest('tr') === rij) ? actiefVeld : null;
+  if (!doel) doel = velden.find(v => !v.value.trim()) || velden[0];
+  doel.value = formatBedrag(Number(knop.dataset.bedrag));
+  herbereken(idx);
+  const volgende = velden.find(v => !v.value.trim());
+  if (volgende) { volgende.focus(); actiefVeld = volgende; }
+});
+
+// live her-check bij typen
+tbody.addEventListener('input', e => {
+  if (e.target.classList.contains('bedrag-input')) herbereken(e.target.closest('tr').dataset.idx);
+});
 
 zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
 zone.addEventListener('dragleave', () => zone.classList.remove('over'));
