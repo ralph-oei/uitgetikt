@@ -104,17 +104,7 @@
     "bestand": "#IN000001.pdf",
     "notitie": "gemengd tarief 9%+21%, maar netjes gelabeld staatje (Totaal excl/Totaal btw/Totaal) → label-route; nr uit bestandsnaam (# eraf)"
   },
-  "blue-0btw": {
-    "nr": "100004",
-    "datum": "30-09-2024",
-    "excl": 179.5,
-    "btw": 0.0,
-    "totaal": 179.5,
-    "verwacht": "bevestigd",
-    "bestand": "invoice-100004.pdf",
-    "notitie": "0% btw via 'BTW Bedragen 0,00'; bedrag staat op product- én subtotaal- én totaalregel (regel-accumulatie nodig)"
-  },
-  "bikecap-credit": {
+  "creditnota-neg": {
     "nr": "INV00001",
     "datum": null,
     "excl": -8.22,
@@ -123,5 +113,15 @@
     "verwacht": "bevestigd",
     "bestand": "i_inv00001.pdf",
     "notitie": "creditnota met negatieve bedragen (21%); nr uit 'Creditnota INV..'"
+  },
+  "tickets-0btw": {
+    "nr": "100004",
+    "datum": "30-09-2024",
+    "excl": 179.5,
+    "btw": 0.0,
+    "totaal": 179.5,
+    "verwacht": "bevestigd",
+    "bestand": "invoice-100004.pdf",
+    "notitie": "0% btw via 'BTW Bedragen 0,00'; bedrag staat op product- én subtotaal- én totaalregel (regel-accumulatie nodig)"
   }
 }
