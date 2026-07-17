@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
+html{background:var(--bg);color-scheme:light}
 
 :root,[data-theme="light"]{
   --bg:#EFE7D9; --surface:#FBF6EC; --surface-2:#F3ECDD; --surface-3:#EAE0CD;
@@ -312,10 +312,18 @@ zone.addEventListener('drop', async e => {
     const box = document.getElementById('voorbereiden');
     box.hidden = false;
     document.getElementById('pct-tekst').textContent = 'Eenmalig voorbereiden - 1,7 GB, een paar minuten. Daarna werkt \'t offline.';
-    await laadModel((pct, status) => {
-      document.getElementById('pct').value = pct;
-      document.getElementById('pct-tekst').textContent = status;
-    });
+    try {
+      await laadModel((pct, status) => {
+        document.getElementById('pct').value = pct;
+        document.getElementById('pct-tekst').textContent = status;
+      });
+    } catch (err) {
+      document.getElementById('pct-tekst').innerHTML =
+        'Het model kon niet laden: ' + String(err && err.message || err).replace(/</g, '&lt;') +
+        '<br>Open de console (rechtermuis, Inspecteren) voor de details, of ververs de pagina.';
+      console.error('[Uitgetikt] model laden mislukt:', err);
+      return;
+    }
     box.hidden = true;
   }
 
