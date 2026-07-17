@@ -104,10 +104,16 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #resultaat tbody tr.uitleg strong{color:var(--check);font-weight:600}
 #resultaat .kandidaten{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #resultaat .kandidaat{
-  font-family:var(--sans);font-size:12.5px;font-weight:600;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;
   border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-1);
   padding:4px 10px;border-radius:999px;transition:all .14s ease;
 }
+#resultaat .kandidaat:hover{border-color:var(--accent);color:var(--accent)}
+#resultaat .bedrag-input{
+  width:76px;font-family:var(--sans);font-size:14px;color:var(--ink-1);text-align:right;
+  background:var(--surface-2);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;
+}
+#resultaat .bedrag-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
 
@@ -210,7 +216,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 <script type="module">
 import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/+esm';
 import { extraheer } from './lib/extract.js';
-import { formatBedrag } from './lib/amounts.js';
+import { formatBedrag, parseBedrag } from './lib/amounts.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/build/pdf.worker.min.mjs';
 
@@ -242,33 +248,91 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-// Vlag-UI: toont welke bedragen op de factuur staan, zodat je snel de juiste ziet.
-function toonRegel(naam, r) {
+// Vlag-UI: bij een vlag zijn de bedrag-velden bewerkbaar. Klik een kandidaat om het
+// actieve veld te vullen, of typ zelf. Klopt excl + btw = totaal, dan springt de rij
+// op groen. Zo los je een vlag in 5 seconden op, zonder ooit een gok te bevestigen.
+function toonRegel(idx, naam, r) {
   const tr = document.createElement('tr');
   tr.className = r.status === 'bevestigd' ? 'rij-ok' : 'rij-vlag';
+  tr.dataset.idx = idx;
   const b = (n) => n === null ? '-' : formatBedrag(n);
+  const cel = (veld, n) => r.status === 'gevlagd'
+    ? `<input class="bedrag-input" data-veld="${veld}" inputmode="decimal" value="${n === null ? '' : formatBedrag(n)}" aria-label="${veld}">`
+    : b(n);
   tr.innerHTML = `
     <td>${escapeHtml(naam)}</td>
     <td>${r.velden.factuurnummer ? escapeHtml(r.velden.factuurnummer) : '🚩'}</td>
     <td>${r.velden.factuurdatum ? escapeHtml(r.velden.factuurdatum) : '🚩'}</td>
-    <td>${b(r.velden.excl)}</td>
-    <td>${b(r.velden.btw)}</td>
-    <td>${b(r.velden.totaal)}</td>
+    <td>${cel('excl', r.velden.excl)}</td>
+    <td>${cel('btw', r.velden.btw)}</td>
+    <td>${cel('totaal', r.velden.totaal)}</td>
     <td class="status">${r.status === 'bevestigd' ? '✅' : '🚩'}</td>`;
   tbody.appendChild(tr);
 
   if (r.status === 'gevlagd') {
     const uitleg = document.createElement('tr');
     uitleg.className = 'uitleg';
+    uitleg.dataset.idx = idx;
     uitleg.innerHTML = `<td colspan="7">
       <strong>Even kijken:</strong> ${escapeHtml(r.reden)}
-      <div class="kandidaten">Bedragen op deze factuur:
-        ${r.kandidaten.slice(0, 8).map(k =>
+      <div class="kandidaten">Klik een bedrag om het geselecteerde veld te vullen, of typ zelf:
+        ${r.kandidaten.slice(0, 10).map(k =>
           `<button class="kandidaat" data-bedrag="${k.bedrag}" title="${escapeHtml(k.regel)}">${formatBedrag(k.bedrag)}</button>`
         ).join(' ')}
       </div></td>`;
     tbody.appendChild(uitleg);
   }
+}
+
+// onthoud het laatst-gefocuste bedrag-veld, zodat een kandidaat-klik weet welk veld te vullen
+let actiefVeld = null;
+tbody.addEventListener('focusin', e => {
+  if (e.target.classList.contains('bedrag-input')) actiefVeld = e.target;
+});
+
+// kandidaat-klik vult het actieve veld (of het eerste lege veld in dezelfde rij)
+tbody.addEventListener('click', e => {
+  const knop = e.target.closest('.kandidaat');
+  if (!knop) return;
+  const idx = knop.closest('tr').dataset.idx;
+  const rij = tbody.querySelector(`tr.rij-vlag[data-idx="${idx}"]`);
+  if (!rij) return;
+  const velden = [...rij.querySelectorAll('.bedrag-input')];
+  let doel = (actiefVeld && actiefVeld.closest('tr') === rij) ? actiefVeld : null;
+  if (!doel) doel = velden.find(v => !v.value.trim()) || velden[0];
+  doel.value = formatBedrag(Number(knop.dataset.bedrag));
+  herbereken(idx);
+  const volgende = velden.find(v => !v.value.trim());
+  if (volgende) { volgende.focus(); actiefVeld = volgende; }
+});
+
+// live her-check bij typen
+tbody.addEventListener('input', e => {
+  if (e.target.classList.contains('bedrag-input')) herbereken(e.target.closest('tr').dataset.idx);
+});
+
+// klopt excl + btw = totaal? Dan lost de vlag op naar groen.
+function herbereken(idx) {
+  const rij = tbody.querySelector(`tr.rij-vlag[data-idx="${idx}"]`);
+  if (!rij) return;
+  const val = (veld) => parseBedrag(rij.querySelector(`.bedrag-input[data-veld="${veld}"]`).value);
+  const excl = val('excl'), btw = val('btw'), totaal = val('totaal');
+  if (excl === null || btw === null || totaal === null) return;
+  if (Math.abs(excl + btw - totaal) >= 0.02) return;
+
+  // consistent → rij bevestigen
+  const res = resultaten[idx];
+  res.status = 'bevestigd';
+  res.handmatig = true;
+  res.velden.excl = excl; res.velden.btw = btw; res.velden.totaal = totaal;
+  rij.className = 'rij-ok';
+  rij.querySelector('td:nth-child(4)').textContent = formatBedrag(excl);
+  rij.querySelector('td:nth-child(5)').textContent = formatBedrag(btw);
+  rij.querySelector('td:nth-child(6)').textContent = formatBedrag(totaal);
+  rij.querySelector('td.status').textContent = '✅';
+  const uitleg = tbody.querySelector(`tr.uitleg[data-idx="${idx}"]`);
+  if (uitleg) uitleg.remove();
+  updateTeller();
 }
 
 function toonFout(naam, bericht) {
@@ -283,11 +347,11 @@ const MINUTEN_PER_FACTUUR = 3;  // handmatig overtikken; bron: De 7 Rotklusjes, 
 // De teller — dit is de these die zichzelf aantoont, geen bijzaak.
 function updateTeller() {
   const n = resultaten.length;
-  const auto = resultaten.filter(r => r.status === 'bevestigd').length;
-  const check = n - auto;
+  const auto = resultaten.filter(r => r.status === 'bevestigd' && !r.handmatig).length;
+  const teChecken = resultaten.filter(r => r.status === 'gevlagd').length;
   const el = document.getElementById('teller');
   el.hidden = false;
-  el.textContent = `${n} ${n === 1 ? 'factuur' : 'facturen'} · ${auto} automatisch · ${check} gecheckt · ${n * MINUTEN_PER_FACTUUR} minuten bespaard`;
+  el.textContent = `${n} ${n === 1 ? 'factuur' : 'facturen'} · ${auto} automatisch · ${teChecken} nog te checken · ${n * MINUTEN_PER_FACTUUR} minuten bespaard`;
   document.getElementById('kopieer').hidden = false;
 }
 
@@ -308,8 +372,8 @@ zone.addEventListener('drop', async e => {
     try {
       const tekst = await pdfNaarTekst(file);
       const r = extraheer(tekst);
-      resultaten.push({ file: file.name, ...r });
-      toonRegel(file.name, r);
+      const idx = resultaten.push({ file: file.name, ...r }) - 1;
+      toonRegel(idx, file.name, r);
     } catch (err) {
       toonFout(file.name, err.message);
     }
