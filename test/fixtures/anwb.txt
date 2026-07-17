@@ -6,7 +6,7 @@
             Factuur                                                                         internet    anwb.nl
                                                                                                 IBAN    NL00 BANK 0123 4567 89
                                                                                              BTW nr     NL000000000B01
-            Dhr. S.J. Bakker                                                                   KvK nr    12.345.678
+            Dhr. J. Voorbeeld                                                                  KvK nr    12.345.678
 
 
 
@@ -21,7 +21,7 @@
             Producten & diensten                                    Periode                     Bedrag (EUR)   Totaal (EUR)
 
             Wegenwacht Europa Standaard                             19-07-26 t/m 18-07-27                            184,75
-            S.J. Bakker 100000002
+            J. Voorbeeld 100000002
 
 
 

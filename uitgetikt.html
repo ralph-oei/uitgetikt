@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uitgetikt — je facturen, uitgelezen zonder overtikken</title>
+<title>Uitgetikt - je facturen, uitgelezen zonder overtikken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -103,11 +103,10 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #resultaat tbody tr.uitleg strong{color:var(--check);font-weight:600}
 #resultaat .kandidaten{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #resultaat .kandidaat{
-  font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;
+  font-family:var(--sans);font-size:12.5px;font-weight:600;
   border:1px solid var(--border-strong);background:var(--surface);color:var(--ink-1);
   padding:4px 10px;border-radius:999px;transition:all .14s ease;
 }
-#resultaat .kandidaat:hover{border-color:var(--accent);color:var(--accent)}
 
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
 
@@ -145,7 +144,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 
   <section id="dropzone">
     Sleep je facturen hierheen (PDF)
-    <span class="hint">Meerdere tegelijk mag — elke factuur wordt los verwerkt.</span>
+    <span class="hint">Meerdere tegelijk mag - elke factuur wordt los verwerkt.</span>
   </section>
 
   <div id="voorbereiden" hidden>
@@ -239,7 +238,7 @@ async function pdfNaarTekst(file) {
     tekst += '\n';
   }
   if (tekst.replace(/\s/g, '').length < 200) {
-    throw new Error('Dit lijkt een scan of foto. Daar kan ik nog niet bij — hij heeft geen tekst in zich.');
+    throw new Error('Dit lijkt een scan of foto. Daar kan ik nog niet bij - hij heeft geen tekst in zich.');
   }
   return tekst;
 }
@@ -248,12 +247,11 @@ function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 
-// Vlag-UI: groene rij (✅) of oranje rij (🚩) met een uitlegregel eronder — reden
-// plus klikbare kandidaat-bedragen, zodat een vlag nooit een dood spoor is.
+// Vlag-UI: toont welke bedragen op de factuur staan, zodat je snel de juiste ziet.
 function toonRegel(naam, r) {
   const tr = document.createElement('tr');
   tr.className = r.status === 'bevestigd' ? 'rij-ok' : 'rij-vlag';
-  const b = (n) => n === null ? '—' : formatBedrag(n);
+  const b = (n) => n === null ? '-' : formatBedrag(n);
   tr.innerHTML = `
     <td>${escapeHtml(naam)}</td>
     <td>${r.velden.factuurnummer ? escapeHtml(r.velden.factuurnummer) : '🚩'}</td>
@@ -313,7 +311,7 @@ zone.addEventListener('drop', async e => {
   if (modelStatus() !== 'klaar') {
     const box = document.getElementById('voorbereiden');
     box.hidden = false;
-    document.getElementById('pct-tekst').textContent = 'Eenmalig voorbereiden — 1,7 GB, een paar minuten. Daarna werkt \'t offline.';
+    document.getElementById('pct-tekst').textContent = 'Eenmalig voorbereiden - 1,7 GB, een paar minuten. Daarna werkt \'t offline.';
     await laadModel((pct, status) => {
       document.getElementById('pct').value = pct;
       document.getElementById('pct-tekst').textContent = status;

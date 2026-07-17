@@ -65,3 +65,23 @@ test('factuurnummer en datum komen ook door bij een vlag op de bedragen', () => 
   assert.equal(r.velden.factuurnummer, 'KNA2026130075');
   assert.equal(r.velden.factuurdatum, '11-7-2026');
 });
+
+test('guard A: nul/degenererende triple → gevlagd', () => {
+  const r = verifieer({ bedrag_excl_btw: '0.00', btw_bedrag: '0.00', totaal: '0.00' }, TEKST);
+  assert.equal(r.status, 'gevlagd');
+});
+
+test('guard B: btw groter dan excl (omgewisselde velden) → gevlagd', () => {
+  const r = verifieer({ bedrag_excl_btw: '21.00', btw_bedrag: '100.00', totaal: '121.00' }, TEKST);
+  assert.equal(r.status, 'gevlagd');
+});
+
+test('regressie: normale factuur met btw < excl blijft bevestigd', () => {
+  const r = verifieer({ bedrag_excl_btw: '17.50', btw_bedrag: '3.68', totaal: '21.18' }, TEKST);
+  assert.equal(r.status, 'bevestigd');
+});
+
+test('regressie: cbei-achtige factuur blijft bevestigd', () => {
+  const r = verifieer({ bedrag_excl_btw: '116.75', btw_bedrag: '24.52', totaal: '141.27' }, TEKST);
+  assert.equal(r.status, 'bevestigd');
+});
