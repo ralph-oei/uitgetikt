@@ -45,53 +45,53 @@
     "notitie": "verzekering: geen btw, alleen assurantiebelasting 16,68 → hoort gevlagd te worden"
   },
   "judo-0btw": {
-    "nr": "72536965",
+    "nr": "10000001",
     "datum": null,
     "excl": 76.0,
     "btw": 0.0,
     "totaal": 76.0,
     "verwacht": "bevestigd",
-    "bestand": "invoice-72536965.pdf",
+    "bestand": "invoice-10000001.pdf",
     "notitie": "0% btw (geen btw / vrijgesteld), factuurnummer uit bestandsnaam"
   },
   "kvk-vrijgesteld": {
-    "nr": "260247754",
+    "nr": "20000002",
     "datum": null,
     "excl": 85.15,
     "btw": 0.0,
     "totaal": 85.15,
     "verwacht": "bevestigd",
-    "bestand": "260247754.pdf",
+    "bestand": "20000002.pdf",
     "notitie": "geen valutateken op bedragen (fallback), vrijgesteld, nummer uit bestandsnaam"
   },
   "fri-wrapped": {
-    "nr": "FRI202600483",
+    "nr": "ABC202600001",
     "datum": null,
     "excl": 38.94,
     "btw": 3.51,
     "totaal": 42.45,
     "verwacht": "bevestigd",
-    "bestand": "Factuur FRI202600483.pdf",
+    "bestand": "Factuur ABC202600001.pdf",
     "notitie": "bedrag na euroteken gewrapt naar volgende regel; excl afgeleid uit totaal-btw (9%)"
   },
   "media-punt": {
-    "nr": "25710071",
+    "nr": "10000003",
     "datum": null,
     "excl": 125.0,
     "btw": 26.25,
     "totaal": 151.25,
     "verwacht": "bevestigd",
-    "bestand": "20260512_25710071_ralphoei_ai.pdf",
+    "bestand": "20260512_10000003_voorbeeld.pdf",
     "notitie": "punt als decimaalteken; nummer uit bestandsnaam (datum 20260512 genegeerd)"
   },
   "inl-gemengd": {
-    "nr": "INL26F02996548",
+    "nr": "INL00F00000001",
     "datum": null,
     "excl": null,
     "btw": null,
     "totaal": null,
     "verwacht": "gevlagd",
-    "bestand": "INL26F02996548_A00013354_06242026.pdf",
+    "bestand": "INL00F00000001_A00000002_06242026.pdf",
     "notitie": "gemengd tarief (0% + 21%) → terecht gevlagd; nummer uit bestandsnaam, tekst gaf 'Voorburg'"
   }
 }

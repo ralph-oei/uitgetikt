@@ -66,14 +66,14 @@ test('vindFactuurnummer: negeert een waarde zonder cijfer (bijv. een plaatsnaam)
 });
 
 test('nummerUitBestandsnaam: cijfers-nummer, woorden en datum eruit', () => {
-  assert.equal(nummerUitBestandsnaam('invoice-72536965.pdf'), '72536965');
-  assert.equal(nummerUitBestandsnaam('260247754.pdf'), '260247754');
-  assert.equal(nummerUitBestandsnaam('20260512_25710071_ralphoei_ai.pdf'), '25710071');
+  assert.equal(nummerUitBestandsnaam('invoice-10000001.pdf'), '10000001');
+  assert.equal(nummerUitBestandsnaam('20000002.pdf'), '20000002');
+  assert.equal(nummerUitBestandsnaam('20260512_10000003_voorbeeld.pdf'), '10000003');
 });
 
 test('nummerUitBestandsnaam: letters-en-cijfers, langste wint, datum genegeerd', () => {
-  assert.equal(nummerUitBestandsnaam('Factuur FRI202600483.pdf'), 'FRI202600483');
-  assert.equal(nummerUitBestandsnaam('INL26F02996548_A00013354_06242026.pdf'), 'INL26F02996548');
+  assert.equal(nummerUitBestandsnaam('Factuur ABC202600001.pdf'), 'ABC202600001');
+  assert.equal(nummerUitBestandsnaam('INL00F00000001_A00000002_06242026.pdf'), 'INL00F00000001');
 });
 
 test('vindFactuurdatum: kolom-layout pakt de datum, niet het factuurnummer', () => {
@@ -96,14 +96,14 @@ test('extraheer: bevestigd resultaat heeft geen kandidaten, gevlagd wel', () => 
 });
 
 test('extraheer: btw-vrije factuur (vrijgesteld/geen btw) → excl = totaal, btw 0', () => {
-  const judo = extraheer(fixture('judo-0btw'), 'invoice-72536965.pdf');
+  const judo = extraheer(fixture('judo-0btw'), 'invoice-10000001.pdf');
   assert.equal(judo.status, 'bevestigd');
   assert.deepEqual([judo.velden.excl, judo.velden.btw, judo.velden.totaal], [76.00, 0, 76.00]);
 });
 
 test('extraheer: factuurnummer valt terug op de bestandsnaam als de tekst niks bruikbaars geeft', () => {
-  const inl = extraheer(fixture('inl-gemengd'), 'INL26F02996548_A00013354_06242026.pdf');
-  assert.equal(inl.velden.factuurnummer, 'INL26F02996548');
+  const inl = extraheer(fixture('inl-gemengd'), 'INL00F00000001_A00000002_06242026.pdf');
+  assert.equal(inl.velden.factuurnummer, 'INL00F00000001');
   assert.equal(inl.status, 'gevlagd', 'gemengd tarief hoort gevlagd');
 });
 
