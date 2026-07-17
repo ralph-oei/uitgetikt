@@ -116,6 +116,11 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
   background:var(--surface-2);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;
 }
 #resultaat .bedrag-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+#resultaat .meta-input{
+  width:100%;max-width:130px;font-family:var(--sans);font-size:14px;color:var(--ink-1);
+  background:var(--surface-2);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;
+}
+#resultaat .meta-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
 
@@ -261,13 +266,16 @@ function toonRegel(idx, naam, r, url) {
   const cel = (veld, n) => r.status === 'gevlagd'
     ? `<input class="bedrag-input" data-veld="${veld}" inputmode="decimal" value="${n === null ? '' : formatBedrag(n)}" aria-label="${veld}">`
     : b(n);
+  const metaCel = (veld, val, placeholder) => r.status === 'gevlagd'
+    ? `<input class="meta-input" data-veld="${veld}" value="${val ? escapeHtml(val) : ''}" placeholder="${placeholder}" aria-label="${veld}">`
+    : (val ? escapeHtml(val) : '🚩');
   const naamCel = url
     ? `<a class="bestand" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="Open de factuur">${escapeHtml(naam)}</a>`
     : escapeHtml(naam);
   tr.innerHTML = `
     <td>${naamCel}</td>
-    <td>${r.velden.factuurnummer ? escapeHtml(r.velden.factuurnummer) : '🚩'}</td>
-    <td>${r.velden.factuurdatum ? escapeHtml(r.velden.factuurdatum) : '🚩'}</td>
+    <td>${metaCel('factuurnummer', r.velden.factuurnummer, 'nummer')}</td>
+    <td>${metaCel('factuurdatum', r.velden.factuurdatum, 'dd-mm-jjjj')}</td>
     <td>${cel('excl', r.velden.excl)}</td>
     <td>${cel('btw', r.velden.btw)}</td>
     <td>${cel('totaal', r.velden.totaal)}</td>
@@ -304,6 +312,9 @@ function herbereken(idx) {
   res.handmatig = true;
   res.velden.excl = excl; res.velden.btw = btw; res.velden.totaal = totaal;
   rij.className = 'rij-ok';
+  // hele rij naar tekst, met de (mogelijk bijgewerkte) nummer/datum-waarden
+  rij.querySelector('td:nth-child(2)').textContent = res.velden.factuurnummer || '-';
+  rij.querySelector('td:nth-child(3)').textContent = res.velden.factuurdatum || '-';
   rij.querySelector('td:nth-child(4)').textContent = formatBedrag(excl);
   rij.querySelector('td:nth-child(5)').textContent = formatBedrag(btw);
   rij.querySelector('td:nth-child(6)').textContent = formatBedrag(totaal);
@@ -359,9 +370,14 @@ tbody.addEventListener('click', e => {
   if (volgende) { volgende.focus(); actiefVeld = volgende; }
 });
 
-// live her-check bij typen
+// live her-check bij typen; nummer/datum meteen opslaan
 tbody.addEventListener('input', e => {
-  if (e.target.classList.contains('bedrag-input')) herbereken(e.target.closest('tr').dataset.idx);
+  if (e.target.classList.contains('bedrag-input')) {
+    herbereken(e.target.closest('tr').dataset.idx);
+  } else if (e.target.classList.contains('meta-input')) {
+    const idx = e.target.closest('tr').dataset.idx;
+    resultaten[idx].velden[e.target.dataset.veld] = e.target.value.trim() || null;
+  }
 });
 
 zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
