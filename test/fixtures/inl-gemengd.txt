@@ -1,0 +1,12 @@
+Voorbeeld Parkeren BV
+Pagina 1 van 2                                              FACTUUR
+
+ Factuurdatum:                                                          01-07-2026
+ Factuurnummer:                                                         Voorburg
+
+ Kostenoverzicht                 Aantal      Bedrag       BTW%      BTW        Totaal
+ Straatparkeren                  1           € 5,36                 € 0,00     € 5,36
+ Transactiekosten                1           € 0,40       21 %      € 0,09     € 0,49
+ Totaalbedrag                                € 5,76                 € 0,09     € 5,85
+
+ BTW NL000000000B01

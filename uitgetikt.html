@@ -97,6 +97,8 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #resultaat tbody tr.rij-vlag td:first-child{border-left:3px solid var(--check);background:var(--check-soft)}
 #resultaat tbody tr.rij-fout td:first-child{border-left:3px solid var(--warn);background:var(--warn-soft)}
 #resultaat td.status{text-align:center;font-size:15px}
+#resultaat .bestand{color:var(--ink-1);text-decoration:none;border-bottom:1px dotted var(--border-strong)}
+#resultaat .bestand:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 #resultaat tbody tr.uitleg td{
   background:var(--check-soft);padding:10px 16px 16px;font-size:13px;color:var(--ink-2);
@@ -251,7 +253,7 @@ function escapeHtml(s) {
 // Vlag-UI: bij een vlag zijn de bedrag-velden bewerkbaar. Klik een kandidaat om het
 // actieve veld te vullen, of typ zelf. Klopt excl + btw = totaal, dan springt de rij
 // op groen. Zo los je een vlag in 5 seconden op, zonder ooit een gok te bevestigen.
-function toonRegel(idx, naam, r) {
+function toonRegel(idx, naam, r, url) {
   const tr = document.createElement('tr');
   tr.className = r.status === 'bevestigd' ? 'rij-ok' : 'rij-vlag';
   tr.dataset.idx = idx;
@@ -259,8 +261,11 @@ function toonRegel(idx, naam, r) {
   const cel = (veld, n) => r.status === 'gevlagd'
     ? `<input class="bedrag-input" data-veld="${veld}" inputmode="decimal" value="${n === null ? '' : formatBedrag(n)}" aria-label="${veld}">`
     : b(n);
+  const naamCel = url
+    ? `<a class="bestand" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="Open de factuur">${escapeHtml(naam)}</a>`
+    : escapeHtml(naam);
   tr.innerHTML = `
-    <td>${escapeHtml(naam)}</td>
+    <td>${naamCel}</td>
     <td>${r.velden.factuurnummer ? escapeHtml(r.velden.factuurnummer) : '🚩'}</td>
     <td>${r.velden.factuurdatum ? escapeHtml(r.velden.factuurdatum) : '🚩'}</td>
     <td>${cel('excl', r.velden.excl)}</td>
@@ -371,9 +376,10 @@ zone.addEventListener('drop', async e => {
   for (const file of files) {
     try {
       const tekst = await pdfNaarTekst(file);
-      const r = extraheer(tekst);
-      const idx = resultaten.push({ file: file.name, ...r }) - 1;
-      toonRegel(idx, file.name, r);
+      const r = extraheer(tekst, file.name);
+      const url = URL.createObjectURL(file);
+      const idx = resultaten.push({ file: file.name, url, ...r }) - 1;
+      toonRegel(idx, file.name, r, url);
     } catch (err) {
       toonFout(file.name, err.message);
     }

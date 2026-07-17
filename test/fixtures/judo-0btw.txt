@@ -1,0 +1,11 @@
+Sportvereniging Voorbeeld
+Debiteurnummer:      000001
+
+Omschrijving                                    Bedrag      Aantal        Totaal
+Contributie 17 jaar en ouder                     70,75           1       € 70,75
+Contributie 17 jaar en ouder                      5,25           1        € 5,25
+                                              Geen BTW:                   € 0,00
+                                                     Totaal:              € 76,00
+
+Het bedrag kan binnen 14 dagen overgemaakt worden.
+BTW nummer: NL000000000B01

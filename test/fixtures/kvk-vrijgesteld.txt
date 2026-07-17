@@ -1,0 +1,9 @@
+Kamer van Voorbeeld
+Btw-nr: NL000000000B01
+
+Omschrijving                     Aantal      Tarief in €       Bedrag in €      Btw
+Inschrijfvergoeding                   1            85,15             85,15       -
+                                 Subtotaal                          85,15
+                                 Btw                                 0,00
+BTW-percentage       Grondslag      BTW-bedrag
+Vrijgesteld              85,15           0,00    Totaal te voldoen             85,15

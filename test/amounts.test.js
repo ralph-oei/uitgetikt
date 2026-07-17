@@ -81,3 +81,19 @@ test('vindKandidaten: echte CBEI-fixture bevat de afleiders én het juiste totaa
   assert.ok(bedragen.includes(24.52), 'btw');
   assert.ok(bedragen.includes(146.35), 'de afleider van pagina 2 hoort er ook in te zitten');
 });
+
+test('vindKandidaten: punt als decimaalteken', () => {
+  const k = vindKandidaten('Totaal exclusief BTW  € 125.00\nBTW 21%  € 26.25\nTotaal  € 151.25').map(x => x.bedrag);
+  assert.ok(k.includes(125.00) && k.includes(26.25) && k.includes(151.25));
+});
+
+test('vindKandidaten: bedrag gewrapt na euroteken naar volgende regel', () => {
+  const k = vindKandidaten('Totaal, incl. btw    €\n42,45').map(x => x.bedrag);
+  assert.ok(k.includes(42.45), 'moet 42,45 vinden ondanks de regelbreuk');
+});
+
+test('vindKandidaten: fallback voor bedragen zonder valutateken', () => {
+  const tekst = 'Bedrag in €\nInschrijfvergoeding        85,15\nSubtotaal                  85,15\nBtw                         0,00';
+  const k = vindKandidaten(tekst).map(x => x.bedrag);
+  assert.ok(k.includes(85.15) && k.includes(0.00), 'moet losse bedragen vinden als er geen euroteken staat');
+});

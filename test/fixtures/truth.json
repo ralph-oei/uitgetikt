@@ -1,32 +1,97 @@
 {
   "zo": {
-    "nr": "ZO2026-022429", "datum": "01-07-2026",
-    "excl": 15.00, "btw": 3.15, "totaal": 18.15,
+    "nr": "ZO2026-022429",
+    "datum": "01-07-2026",
+    "excl": 15.0,
+    "btw": 3.15,
+    "totaal": 18.15,
     "verwacht": "bevestigd",
     "notitie": "schoon gelabeld, bedragen in kolomkoppen"
   },
   "moneymonk": {
-    "nr": "2026.79647", "datum": "02-07-2026",
-    "excl": 17.50, "btw": 3.68, "totaal": 21.18,
+    "nr": "2026.79647",
+    "datum": "02-07-2026",
+    "excl": 17.5,
+    "btw": 3.68,
+    "totaal": 21.18,
     "verwacht": "bevestigd",
     "notitie": "de makkelijke: alles gelabeld met dubbele punt"
   },
   "cbei": {
-    "nr": "CBEI02109984-4", "datum": "10-07-2026",
-    "excl": 116.75, "btw": 24.52, "totaal": 141.27,
+    "nr": "CBEI02109984-4",
+    "datum": "10-07-2026",
+    "excl": 116.75,
+    "btw": 24.52,
+    "totaal": 141.27,
     "verwacht": "bevestigd",
     "notitie": "kolomkop + waarde op volgende regel; pagina 2 bevat 86,24 + 60,11 = 146,35 als afleider — regex EN rekenvalidatie-alleen trapten hier allebei in"
   },
   "anwb": {
-    "nr": "2001646248", "datum": "17 juni 2026",
-    "excl": 153.47, "btw": 2.31, "totaal": 184.75,
+    "nr": "2001646248",
+    "datum": "17 juni 2026",
+    "excl": 153.47,
+    "btw": 2.31,
+    "totaal": 184.75,
     "verwacht": "gevlagd",
     "notitie": "EUR i.p.v. €; btw 9% (0,69) + btw 21% (1,62) + assurantiebelasting (28,97). Som klopt niet met 1 btw-veld → hoort gevlagd te worden"
   },
   "kna": {
-    "nr": "KNA2026130075", "datum": "11-7-2026",
-    "excl": 79.39, "btw": null, "totaal": 96.07,
+    "nr": "KNA2026130075",
+    "datum": "11-7-2026",
+    "excl": 79.39,
+    "btw": null,
+    "totaal": 96.07,
     "verwacht": "gevlagd",
     "notitie": "verzekering: geen btw, alleen assurantiebelasting 16,68 → hoort gevlagd te worden"
+  },
+  "judo-0btw": {
+    "nr": "72536965",
+    "datum": null,
+    "excl": 76.0,
+    "btw": 0.0,
+    "totaal": 76.0,
+    "verwacht": "bevestigd",
+    "bestand": "invoice-72536965.pdf",
+    "notitie": "0% btw (geen btw / vrijgesteld), factuurnummer uit bestandsnaam"
+  },
+  "kvk-vrijgesteld": {
+    "nr": "260247754",
+    "datum": null,
+    "excl": 85.15,
+    "btw": 0.0,
+    "totaal": 85.15,
+    "verwacht": "bevestigd",
+    "bestand": "260247754.pdf",
+    "notitie": "geen valutateken op bedragen (fallback), vrijgesteld, nummer uit bestandsnaam"
+  },
+  "fri-wrapped": {
+    "nr": "FRI202600483",
+    "datum": null,
+    "excl": 38.94,
+    "btw": 3.51,
+    "totaal": 42.45,
+    "verwacht": "bevestigd",
+    "bestand": "Factuur FRI202600483.pdf",
+    "notitie": "bedrag na euroteken gewrapt naar volgende regel; excl afgeleid uit totaal-btw (9%)"
+  },
+  "media-punt": {
+    "nr": "25710071",
+    "datum": null,
+    "excl": 125.0,
+    "btw": 26.25,
+    "totaal": 151.25,
+    "verwacht": "bevestigd",
+    "bestand": "20260512_25710071_ralphoei_ai.pdf",
+    "notitie": "punt als decimaalteken; nummer uit bestandsnaam (datum 20260512 genegeerd)"
+  },
+  "inl-gemengd": {
+    "nr": "INL26F02996548",
+    "datum": null,
+    "excl": null,
+    "btw": null,
+    "totaal": null,
+    "verwacht": "gevlagd",
+    "bestand": "INL26F02996548_A00013354_06242026.pdf",
+    "notitie": "gemengd tarief (0% + 21%) → terecht gevlagd; nummer uit bestandsnaam, tekst gaf 'Voorburg'"
   }
 }

@@ -1,0 +1,8 @@
+Voorbeeld Media BV
+
+  Omschrijving                       Aantal    Prijs     BTW %       Totaalbedrag
+                                              Totaal exclusief BTW         € 125.00
+                                              BTW 9 %                        € 0.00
+                                              BTW 21 %                      € 26.25
+                                              Totaal te voldoen            € 151.25
+ BTW nr. NL000000000B01

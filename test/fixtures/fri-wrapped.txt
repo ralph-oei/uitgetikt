@@ -1,0 +1,10 @@
+Voorbeeld Webshop
+
+Omschrijving                                    Prijs      Aantal
+20 signatures combination                      € 37,50          1       € 37,50
+                                 Subtotaal, incl. btw           €
+                                                            37,50
+                                 Verzendmethode: PostNL    € 4,95
+                                 Waarvan Btw               € 3,51
+                                 Totaal, incl. btw              €
+                                                            42,45
