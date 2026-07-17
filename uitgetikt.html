@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl" data-theme="light">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--bg);color-scheme:light}
+html{background:var(--bg);color-scheme:light dark}
 
 :root,[data-theme="light"]{
   --bg:#EFE7D9; --surface:#FBF6EC; --surface-2:#F3ECDD; --surface-3:#EAE0CD;
@@ -33,6 +33,19 @@ html{background:var(--bg);color-scheme:light}
   --check:#E0A93B; --check-soft:rgba(224,169,59,.14);
   --warn:#E07A6E; --warn-soft:rgba(224,122,110,.15);
   --track:#2E2413; --grain:.05;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#100C07; --surface:#191309; --surface-2:#21190D; --surface-3:#2B2110;
+    --border:rgba(255,244,222,.09); --border-strong:rgba(255,244,222,.16);
+    --ink-1:#F2E7CF; --ink-2:#B7A585; --ink-3:#726246;
+    --accent:#F2803E; --accent-soft:rgba(242,128,62,.14); --accent-ink:#160E05;
+    --amber:#E8A845; --amber-soft:rgba(232,168,69,.14);
+    --save:#63C081; --save-soft:rgba(99,192,129,.15);
+    --check:#E0A93B; --check-soft:rgba(224,169,59,.14);
+    --warn:#E07A6E; --warn-soft:rgba(224,122,110,.15);
+    --track:#2E2413; --grain:.05;
+  }
 }
 
 body{
