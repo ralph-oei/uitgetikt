@@ -97,6 +97,12 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #resultaat tbody tr.rij-vlag td:first-child{border-left:3px solid var(--check);background:var(--check-soft)}
 #resultaat tbody tr.rij-fout td:first-child{border-left:3px solid var(--warn);background:var(--warn-soft)}
 #resultaat td.status{text-align:center;font-size:15px}
+/* datum + bedragen nooit laten wrappen; de factuur-kolom (lange bestandsnamen) vangt de ruimte op */
+#resultaat th:nth-child(3),#resultaat td:nth-child(3),
+#resultaat th:nth-child(4),#resultaat td:nth-child(4),
+#resultaat th:nth-child(5),#resultaat td:nth-child(5),
+#resultaat th:nth-child(6),#resultaat td:nth-child(6){white-space:nowrap}
+#resultaat td:first-child,#resultaat td:nth-child(2){word-break:break-word}
 #resultaat .bestand{color:var(--ink-1);text-decoration:none;border-bottom:1px dotted var(--border-strong)}
 #resultaat .bestand:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
@@ -117,9 +123,10 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 }
 #resultaat .bedrag-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 #resultaat .meta-input{
-  width:100%;max-width:130px;font-family:var(--sans);font-size:14px;color:var(--ink-1);
+  width:118px;font-family:var(--sans);font-size:14px;color:var(--ink-1);
   background:var(--surface-2);border:1px solid var(--border-strong);border-radius:7px;padding:4px 8px;
 }
+#resultaat .meta-input[data-veld="factuurnummer"]{width:140px}
 #resultaat .meta-input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
 
 #teller{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
