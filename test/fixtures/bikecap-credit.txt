@@ -1,0 +1,9 @@
+Voorbeeld Fietsonderdelen
+                                         Creditnota INV00001
+Voorbeeldstraat 1                                                        Tel 000-0000000
+Omschrijving                              Artikelcode   Aantal   BTW    Item prijs   Korting   Subtotaal
+Voorbeeld Zadeldekje Rood Witte Stippen                 1x       21%      €-9,95      €0,00     €-9,95
+                                                        Totaal excl. BTW                       €-8,22
+                                                                BTW 21%                        €-1,73
+                                                     Totaal incl. BTW                          €-9,95
+Btw-nummer NL000000000B36                 Bank Voorbeeld

@@ -1,0 +1,11 @@
+Voorbeeld EHBO BV
+                    IN000001            18-09-2024              EHC111499
+
+Referentie      Product                          Btw-tarief   Stukprijs (excl. btw)   Aantal   Totaal (excl. btw)
+000.00000       Voorbeeld Pleister rol            9%           € 10,80                 2        € 21,60
+
+Btw-detail    Btw-tarief     Totaal btw                        Totaal producten                € 21,60
+Producten     9.000 %        € 1,94                            Verzendkosten                   € 4,60
+Verzending    21.000 %       € 0,97                            Totaal (excl. btw)              € 26,20
+                                                               Totaal btw                      € 2,91
+Betaalmethode      iDEAL          € 29,11                      Totaal                          € 29,11

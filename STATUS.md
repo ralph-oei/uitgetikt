@@ -1,11 +1,12 @@
 # STATUS — Uitgetikt
 
-*Bijgewerkt: 2026-07-17*
+*Bijgewerkt: 2026-07-17 (avond)*
 
-**Staat:** Functioneel af en op Ralphs 5 facturen bewezen (3 auto / 2 gevlagd / 0 fout, instant). Deterministische btw-solver, geen AI-model, dependency-vrij, 25 tests groen, PII-schoon. Nog NIET gepubliceerd.
+**Staat:** Robuuster na praktijktest met 11 facturen (5 origineel + 6 nieuw). 6 bevindingen gefixt: klikbare bestandsnaam, 0%-btw, geen-euroteken, gewrapt bedrag, punt-decimaal, factuurnummer-uit-bestandsnaam. 34 tests, 10/10 fixtures, 0 stille fouten. Bewezen op Ralphs facturen (3 auto / 2 gevlagd / 0 fout, instant). Deterministische btw-solver, geen AI-model, dependency-vrij, 25 tests groen, PII-schoon. Nog NIET gepubliceerd.
 **Laatste wijziging:** 17-07 — hele architectuur omgezet van lokaal taalmodel (laadt niet in browser) naar deterministische btw-wiskunde. Beter (5/5 vs 4/5), instant, geen download. Thema volgt nu OS.
 **Volgende acties:**
-- [x] Klikbare/bewerkbare kandidaten toegevoegd (klik of typ → rij lost op naar groen)
+- [x] Klikbare/bewerkbare kandidaten + klikbare bestandsnaam (opent de factuur)
+- [x] 6 praktijktest-bevindingen gefixt (0%-btw, geen €, gewrapt, punt-decimaal, bestandsnaam-nummer)
 - [ ] Task 11: publiceren naar GitHub (ralph-oei/uitgetikt) + ralphoei.ai — WACHT OP AKKOORD (naar buiten, onomkeerbaar)
 - [x] LinkedIn-post geschreven: `projects/AI Consultancy/content/2026-07-17-uitgetikt-linkedin-post.md` (posten NA deploy)
 **Wacht op:** Ralphs akkoord voor publicatie (morgen: deploy + repo + post).

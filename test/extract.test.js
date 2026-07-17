@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { vindBtwTriple, vindFactuurnummer, vindFactuurdatum, nummerUitBestandsnaam, extraheer } from '../lib/extract.js';
+import { vindBtwTriple, vindGelabeldTriple, vindFactuurnummer, vindFactuurdatum, nummerUitBestandsnaam, extraheer } from '../lib/extract.js';
 
 const fixture = (naam) => readFileSync(new URL(`./fixtures/${naam}.txt`, import.meta.url), 'utf8');
 const truth = JSON.parse(readFileSync(new URL('./fixtures/truth.json', import.meta.url)));
@@ -105,6 +105,32 @@ test('extraheer: factuurnummer valt terug op de bestandsnaam als de tekst niks b
   const inl = extraheer(fixture('inl-gemengd'), 'INL00F00000001_A00000002_06242026.pdf');
   assert.equal(inl.velden.factuurnummer, 'INL00F00000001');
   assert.equal(inl.status, 'gevlagd', 'gemengd tarief hoort gevlagd');
+});
+
+test('vindGelabeldTriple: gemengd tarief met gelabeld staatje (label wint van tarief)', () => {
+  const t = vindGelabeldTriple([
+    k(29.11, 'Totaal'), k(26.20, 'Totaal (excl. btw)'), k(2.91, 'Totaal btw'),
+    k(21.60, 'Totaal producten'), k(4.60, 'Verzendkosten'),
+  ]);
+  assert.deepEqual(t, { excl: 26.20, btw: 2.91, totaal: 29.11 });
+});
+
+test('vindGelabeldTriple: 0% btw via Subtotaal + BTW Bedragen', () => {
+  const t = vindGelabeldTriple([k(179.50, 'Voordeelkaart  |  Subtotaal  |  Totaal'), k(0, 'BTW Bedragen')]);
+  assert.deepEqual(t, { excl: 179.50, btw: 0, totaal: 179.50 });
+});
+
+test('vindBtwTriple: creditnota met negatieve bedragen (21%)', () => {
+  const t = vindBtwTriple([k(-9.95, 'Totaal incl. BTW'), k(-8.22, 'Totaal excl. BTW'), k(-1.73, 'BTW 21%')]);
+  assert.deepEqual(t, { excl: -8.22, btw: -1.73, totaal: -9.95 });
+});
+
+test('nummerUitBestandsnaam: rand-tekens eraf (#)', () => {
+  assert.equal(nummerUitBestandsnaam('#IN000001.pdf'), 'IN000001');
+});
+
+test('vindFactuurnummer: creditnota-nummer', () => {
+  assert.equal(vindFactuurnummer('Creditnota INV00001\nOmschrijving'), 'INV00001');
 });
 
 test('DE BELOFTE: alle fixtures — 0 stille fouten, juiste velden bij bevestigd', () => {

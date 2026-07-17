@@ -1,0 +1,10 @@
+Voorbeeld Tickets BV
+Factuurdatum           30-09-2024
+
+Product                                    Prijs p/s            Aantal        Totaal
+Voordeelkaart pre sale                     € 179,50             1        :    € 179,50
+Collection product naar keuze              € 0,00               1        :    € 0,00
+                                           Subtotaal                     :    € 179,50
+                                           Totaal                        :    € 179,50
+                                               BTW Bedragen                   € 0,00
+KVK 00000000 BTW NL000000000B01
