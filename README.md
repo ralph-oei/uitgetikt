@@ -5,43 +5,47 @@
 Sleep een stapel factuur-PDF's in de pagina. Je krijgt factuurnummer, datum, bedrag
 excl. btw, btw en totaal, als regels die je in je boekhouding plakt.
 
-**Het model komt naar jou toe. Jouw factuur gaat nergens heen.**
+**Alles gebeurt op je eigen computer. Jouw factuur gaat nergens heen.**
 
 ## Hoe het werkt
 
-Drie lagen die elkaar controleren:
+Geen AI-model, geen download, geen zwarte doos. Een som die je zelf kunt nakijken:
 
-1. **pdf.js** haalt de tekst uit de PDF. Deterministisch.
-2. **Qwen2.5-1.5B** (lokaal, via WebGPU) stelt de velden voor. Dit is de laag die mag gokken.
-3. **De rekensom** controleert dat voorstel: `excl + btw = totaal`. Klopt 't? Bevestigd.
-   Klopt 't niet? Dan zegt 'ie dat, met de bedragen van de factuur ernaast.
+1. **pdf.js** haalt de tekst uit de PDF.
+2. **De btw-wiskunde** vindt de bedragen. Btw is in Nederland 21% of 9%. Het bedrag zonder
+   btw plus de btw is het totaal, en de btw is een vast deel van dat bedrag. Van alle
+   bedragen op een factuur past er precies één setje in die som. Dat setje is de waarheid.
+3. **Factuurnummer en datum** komen uit de labels op de factuur.
 
-Waarom zo? Omdat een taalmodel niet kan zien dát het ernaast zit. Gemeten op 5 echte
-facturen: regels alleen halen 40% en liegen erover. Het model alleen haalt 84% en
-liegt erover. Samen: nul verkeerde getallen, wat 'ie niet zeker weet, dat vlagt 'ie,
-en dan kijk jij 5 seconden.
+Vindt 'ie een btw-consistent setje, dan klopt het gegarandeerd, geen gok. Vindt 'ie er
+geen (verzekering met assurantiebelasting, gemengd tarief, ongewone opmaak), dan vlagt
+'ie de factuur en kijk jij ernaar.
+
+Waarom niet gewoon een taalmodel? Omdat dat niet kan zien dát het ernaast zit. Gemeten op
+5 echte facturen: losse regels halen 40% en liegen erover. Een taalmodel haalt 84% en
+liegt erover. De btw-wiskunde: nul verkeerde getallen, want wat niet klopt, dat vlagt 'ie.
 
 Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuiging liegen.
 
 ## Draaien
 
-Open `uitgetikt.html` in Chrome of Edge (WebGPU). Eerste keer downloadt 'ie het model
-(1,7 GB, eenmalig, dtype q4). Daarna werkt 't offline.
+Open `uitgetikt.html` in een moderne browser. Werkt meteen, niks te installeren, niks te
+downloaden. Draai lokaal met `python3 -m http.server` en open de pagina, of host het als
+statische bestanden.
 
 ## Tests
 
 ```bash
-npm install
-npm test          # pure functies, snel
-npm run test:model # het echte model tegen 5 factuurfixtures (traag)
+npm test
 ```
 
-De fixtures in `test/fixtures/` zijn geanonimiseerde versies van echte facturen,
-structuur en bedragen intact, persoonsgegevens eruit.
+Geen dependencies. De tests draaien op de ingebouwde test-runner van Node (3.12+) en
+zijn snel, dus ze draaien ook in CI. De fixtures in `test/fixtures/` zijn geanonimiseerde
+versies van echte facturen, structuur en bedragen intact, persoonsgegevens eruit.
 
 ## Wat er niet in zit
 
-Geen accounts, geen server, geen API-key, geen abonnement, geen telemetrie.
-Foto's en scans nog niet: de meeste facturen komen als PDF binnen.
+Geen accounts, geen server, geen API-key, geen abonnement, geen telemetrie, geen AI-model.
+Foto's en scans nog niet: de meeste facturen komen als PDF binnen, daar zit de tekst al in.
 
 MIT.

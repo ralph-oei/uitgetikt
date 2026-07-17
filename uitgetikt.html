@@ -68,18 +68,6 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 #dropzone .hint{display:block;font-family:var(--sans);font-size:13px;color:var(--ink-3);margin-top:8px;font-weight:500}
 #dropzone.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:scale(1.005)}
 
-#voorbereiden{
-  margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:14px;
-  padding:18px 20px;animation:fadeUp .3s ease both;
-}
-#voorbereiden progress{
-  -webkit-appearance:none;appearance:none;width:100%;height:10px;border:none;border-radius:20px;overflow:hidden;
-}
-#voorbereiden progress::-webkit-progress-bar{background:var(--track);border-radius:20px}
-#voorbereiden progress::-webkit-progress-value{background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:20px;transition:width .3s ease}
-#voorbereiden progress::-moz-progress-bar{background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:20px}
-#pct-tekst{display:block;margin-top:10px;font-size:13px;color:var(--ink-2)}
-
 #resultaat{
   width:100%;border-collapse:collapse;margin-top:28px;background:var(--surface);border-radius:16px;
   overflow:hidden;box-shadow:0 1px 0 var(--border);animation:fadeUp .35s ease both;
@@ -139,7 +127,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
   <header>
     <h1>Uitgetikt</h1>
     <p class="claim">Sleep je facturen erin. Je krijgt de regels. Je tikt niks over.</p>
-    <p class="privacy">Het model komt naar jou toe. Jouw factuur gaat nergens heen.</p>
+    <p class="privacy">Alles gebeurt op je eigen computer. Jouw factuur gaat nergens heen.</p>
   </header>
 
   <section id="dropzone">
@@ -147,10 +135,6 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
     <span class="hint">Meerdere tegelijk mag - elke factuur wordt los verwerkt.</span>
   </section>
 
-  <div id="voorbereiden" hidden>
-    <progress id="pct" max="100" value="0"></progress>
-    <span id="pct-tekst"></span>
-  </div>
 
   <table id="resultaat" hidden>
     <thead>
@@ -169,29 +153,28 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 
     <article class="vraag kernvraag">
       <h3>Waarom niet gewoon alles in ChatGPT gooien?</h3>
-      <p>Dat heb ik geprobeerd. Op deze 5 facturen haalde het model 84%.</p>
+      <p>Dat heb ik geprobeerd. Op deze 5 facturen haalde een taalmodel 84%.</p>
       <p>Klinkt goed, tot je ziet wát er misging: bij mijn verzekeringsfactuur zei 'ie doodleuk "btw: 16,68". Er stáát geen btw op die factuur, dat is assurantiebelasting. Het getal was verzonnen, en het werd met volle overtuiging gepresenteerd.</p>
       <p><strong>Dat is het probleem met een taalmodel: het kan niet zien dát het ernaast zit.</strong> Het geeft altijd antwoord, en het klinkt altijd even zeker.</p>
-      <p>Dus vraag ik het model niet om het goede antwoord. Ik vraag het om een vóórstel, en dan controleer ik dat met iets dat geen mening heeft: rekenen.</p>
-      <p>Bedrag zonder btw plus btw hoort het totaal te zijn. Klopt dat? Dan is 't goed. Klopt dat niet? Dan zeg ik dat, en kijk jij.</p>
-      <p>Bij die verzekeringsfactuur produceerde het model complete onzin. De rekensom trapte er niet in.</p>
-      <p class="cijfers"><strong>Regels alleen: 40% goed, en het liegt. Model alleen: 84% goed, en het liegt. Samen: nul verkeerde getallen, wat 'ie niet zeker weet, zegt 'ie.</strong></p>
-      <p>Dat is het verschil tussen een demo en gereedschap. Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuiging liegen.</p>
+      <p>Toen bedacht ik iets: voor een factuur heb je helemaal geen taalmodel nodig. Btw is wiskunde. In Nederland is het 21% of 9%. Het bedrag zonder btw, plus de btw, is het totaal. En de btw is een vast deel van dat bedrag zonder btw.</p>
+      <p>Van alle bedragen op een factuur past er dan precies één setje in die som. Dat is geen gok. Dat is rekenen. Uitgetikt zoekt dat setje. Vindt 'ie 't, dan klopt het gegarandeerd. Vindt 'ie 't niet, dan zegt 'ie dat, en kijk jij.</p>
+      <p class="cijfers"><strong>Regels alleen: 40% goed, en het liegt. Een taalmodel: 84% goed, en het liegt. De btw-wiskunde: nul verkeerde getallen, want wat niet klopt, dat vlagt 'ie.</strong></p>
+      <p>Dat is het verschil tussen een demo en gereedschap. Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuiging liegen. En het mooie: geen AI, geen download, geen zwarte doos. Gewoon een som die je zelf kunt nakijken.</p>
     </article>
 
     <article class="vraag">
       <h3>Gaan mijn facturen naar een server?</h3>
-      <p>Nee. Het model komt naar jou toe, jouw factuur gaat nergens heen. Trek na de eerste download je internet eruit en 't werkt gewoon door.</p>
+      <p>Nee. Er is niet eens een AI-model dat iets doet, het is pure rekenkunde in je eigen browser. Trek je internet eruit en 't werkt gewoon door. Jouw factuur gaat nergens heen.</p>
     </article>
 
     <article class="vraag">
-      <h3>Waarom 1,7 GB downloaden?</h3>
-      <p>Dat is het model zelf. Eenmalig, daarna staat 't op je machine. Zonder die download zou je factuur naar iemands server moeten, en dat is precies wat we niet doen.</p>
+      <h3>Hoe kan dit zonder AI en zonder download?</h3>
+      <p>Omdat een factuur geen slim model nodig heeft, maar een som. De btw is 21% of 9%, en dat bedrag plus de btw is het totaal. Er is maar één setje bedragen op de factuur dat daarin past. Dat vinden is rekenwerk, geen kunstmatige intelligentie. Dus geen zwaar model dat je eerst moet binnenhalen, gewoon een pagina die meteen werkt.</p>
     </article>
 
     <article class="vraag">
       <h3>Waarom vlagt 'ie soms?</h3>
-      <p>Omdat 'ie het niet zeker weet. Verzekeringsfacturen hebben bijvoorbeeld assurantiebelasting in plaats van btw, dan klopt de som niet en hoort een mens te kijken. Liever een vlag dan een verkeerd getal.</p>
+      <p>Omdat de som niet opgaat. Verzekeringsfacturen hebben bijvoorbeeld assurantiebelasting in plaats van btw, dan is er geen 21%- of 9%-setje en hoort een mens te kijken. Ook een gemengd tarief of een ongewone opmaak zet er een vlag bij. Liever een vlag dan een verkeerd getal.</p>
     </article>
 
     <article class="vraag">
@@ -213,8 +196,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 
 <script type="module">
 import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/+esm';
-import { laadModel, leesFactuur, modelStatus } from './lib/model.js';
-import { verifieer } from './lib/verify.js';
+import { extraheer } from './lib/extract.js';
 import { formatBedrag } from './lib/amounts.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4/build/pdf.worker.min.mjs';
@@ -308,30 +290,11 @@ zone.addEventListener('drop', async e => {
   const files = [...e.dataTransfer.files].filter(f => f.type === 'application/pdf');
   if (!files.length) return;
 
-  if (modelStatus() !== 'klaar') {
-    const box = document.getElementById('voorbereiden');
-    box.hidden = false;
-    document.getElementById('pct-tekst').textContent = 'Eenmalig voorbereiden - 1,7 GB, een paar minuten. Daarna werkt \'t offline.';
-    try {
-      await laadModel((pct, status) => {
-        document.getElementById('pct').value = pct;
-        document.getElementById('pct-tekst').textContent = status;
-      });
-    } catch (err) {
-      document.getElementById('pct-tekst').innerHTML =
-        'Het model kon niet laden: ' + String(err && err.message || err).replace(/</g, '&lt;') +
-        '<br>Open de console (rechtermuis, Inspecteren) voor de details, of ververs de pagina.';
-      console.error('[Uitgetikt] model laden mislukt:', err);
-      return;
-    }
-    box.hidden = true;
-  }
-
   document.getElementById('resultaat').hidden = false;
   for (const file of files) {
     try {
       const tekst = await pdfNaarTekst(file);
-      const r = verifieer(await leesFactuur(tekst), tekst);
+      const r = extraheer(tekst);
       resultaten.push({ file: file.name, ...r });
       toonRegel(file.name, r);
     } catch (err) {
