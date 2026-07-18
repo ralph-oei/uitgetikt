@@ -29,15 +29,15 @@ Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuigi
 
 ## Draaien
 
-Download `uitgetikt.html` en dubbelklik het. Meer is er niet: pdf.js zit meegebakken in
-het bestand, er zijn geen externe scripts en geen server nodig. Werkt als los bestand
-(`file://`) en volledig zonder internet.
+Download `uitgetikt.html` en dubbelklik het. Meer is er niet: pdf.js en de fonts zitten
+meegebakken in het bestand, er zijn geen externe scripts en geen server nodig. De pagina
+doet nul verzoeken naar buiten. Werkt als los bestand (`file://`) en volledig zonder internet.
 
 ## Bouwen
 
 `uitgetikt.html` is een gegenereerd, zelfstandig bestand. De bron staat in `lib/` (de
-uitlees-motor, die de tests draaien) en `vendor/` (pdf.js 4.10.38). `build.js` bakt beide
-inline tussen de markers in de HTML:
+uitlees-motor, die de tests draaien) en `vendor/` (pdf.js 4.10.38 + de woff2-fonts).
+`build.js` bakt alles inline tussen de markers in de HTML:
 
 ```bash
 npm run build          # genereert uitgetikt.html uit lib/ + vendor/
