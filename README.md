@@ -29,9 +29,22 @@ Een demo mag 84% halen. Iets dat je boekhouding in gaat, mag nooit met overtuigi
 
 ## Draaien
 
-Open `uitgetikt.html` in een moderne browser. Werkt meteen, niks te installeren, niks te
-downloaden. Draai lokaal met `python3 -m http.server` en open de pagina, of host het als
-statische bestanden.
+Download `uitgetikt.html` en dubbelklik het. Meer is er niet: pdf.js zit meegebakken in
+het bestand, er zijn geen externe scripts en geen server nodig. Werkt als los bestand
+(`file://`) en volledig zonder internet.
+
+## Bouwen
+
+`uitgetikt.html` is een gegenereerd, zelfstandig bestand. De bron staat in `lib/` (de
+uitlees-motor, die de tests draaien) en `vendor/` (pdf.js 4.10.38). `build.js` bakt beide
+inline tussen de markers in de HTML:
+
+```bash
+npm run build          # genereert uitgetikt.html uit lib/ + vendor/
+node build.js --check  # faalt als de HTML niet in sync is (draait ook in npm test)
+```
+
+Bewerk de ingebakken code niet met de hand — pas `lib/*.js` aan en draai `npm run build`.
 
 ## Tests
 
@@ -39,9 +52,10 @@ statische bestanden.
 npm test
 ```
 
-Geen dependencies. De tests draaien op de ingebouwde test-runner van Node (3.12+) en
-zijn snel, dus ze draaien ook in CI. De fixtures in `test/fixtures/` zijn geanonimiseerde
-versies van echte facturen, structuur en bedragen intact, persoonsgegevens eruit.
+Geen runtime-dependencies. De tests draaien op de ingebouwde test-runner van Node (18+) en
+zijn snel, dus ze draaien ook in CI. `npm test` checkt eerst of de HTML in sync is met de
+bron. De fixtures in `test/fixtures/` zijn geanonimiseerde versies van echte facturen,
+structuur en bedragen intact, persoonsgegevens eruit.
 
 ## Wat er niet in zit
 
