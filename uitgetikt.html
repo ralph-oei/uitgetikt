@@ -159,6 +159,11 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 }
 #faq .kernvraag h3{font-size:23px;color:var(--accent)}
 #faq .cijfers strong{color:var(--accent)}
+#faq a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+#faq a:hover{border-bottom-color:var(--accent)}
+main footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);font-size:13px;color:var(--ink-3);text-align:center}
+main footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--border-strong)}
+main footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -230,7 +235,7 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
 
     <article class="vraag">
       <h3>Is dit gratis? Wat is de catch?</h3>
-      <p>Gratis, open source, geen account. De code staat op GitHub, kijk zelf wat 'ie doet. En vooral: wat 'ie niet doet.</p>
+      <p>Gratis, open source, geen account. De code staat op <a href="https://github.com/ralph-oei/uitgetikt">GitHub</a>, kijk zelf wat 'ie doet. En vooral: wat 'ie niet doet.</p>
     </article>
 
     <article class="vraag">
@@ -238,6 +243,10 @@ header .privacy::before{content:'●';color:var(--save);font-size:9px}
       <p>Dan gaat 't zichtbaar fout. Dat is het hele punt.</p>
     </article>
   </section>
+
+  <footer>
+    Gratis en open source. <a href="https://github.com/ralph-oei/uitgetikt">De code staat op GitHub</a> · gemaakt door <a href="https://ralphoei.ai">ralphoei.ai</a>
+  </footer>
 </main>
 
 <script type="module">

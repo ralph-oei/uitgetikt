@@ -6,3 +6,6 @@ facturen-echt/
 # gate scratch
 gate-node-result.json
 .superpowers/
+
+# interne werknotities, niet publiek
+STATUS.md
